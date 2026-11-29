@@ -22,7 +22,7 @@ export default function BookingConfirmPage({ params, searchParams }: BookingConf
 
   return (
     <>
-      <h1 className="pl-3 my-4 font-bold text-xl border-l-4 border-gray-700">予約内容の確認</h1>
+      <h1 className="pl-3 my-4 font-bold text-lg border-l-4 border-gray-700">予約内容の確認</h1>
       <p className="ml-4 text-gray-500">以下の内容で予約を行います。内容をよくご確認の上、確定ボタンを押してください。</p>
       <Suspense fallback={<p className="text-center mt-32">予約内容を確認中...</p>}>
         <BookingDetails

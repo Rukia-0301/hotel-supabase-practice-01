@@ -144,6 +144,33 @@ export type Database = {
         }
         Relationships: []
       }
+      profiles: {
+        Row: {
+          created_at: string
+          first_name: string | null
+          first_name_kana: string | null
+          id: string
+          last_name: string | null
+          last_name_kana: string | null
+        }
+        Insert: {
+          created_at?: string
+          first_name?: string | null
+          first_name_kana?: string | null
+          id: string
+          last_name?: string | null
+          last_name_kana?: string | null
+        }
+        Update: {
+          created_at?: string
+          first_name?: string | null
+          first_name_kana?: string | null
+          id?: string
+          last_name?: string | null
+          last_name_kana?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

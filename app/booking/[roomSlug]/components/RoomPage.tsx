@@ -70,7 +70,7 @@ export default function RoomPage({ room, checkIn = '', checkOut = '', guests = '
 
   return (
     <>
-      <h1 className="pl-3 my-4 font-bold text-xl border-l-4 border-gray-700">{room.name}</h1>
+      <h1 className="pl-3 my-4 font-bold text-lg border-l-4 border-gray-700">{room.name}</h1>
       <div className="bg-gray-400 w-full h-64"></div>
       <div className="p-4 mb-4 border-b border-gray-300">
         <p>{room.description}</p>

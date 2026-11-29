@@ -53,29 +53,29 @@ export async function BookingList() {
       <li key={room.id} className="">
         <div className="w-full h-48 rounded-t-lg bg-gray-400"></div>
         <div className="border-x border-gray-300">
-          <h3 className="p-4 text-xl font-bold">{roomType.name}</h3>
-          <div className="flex flex-col gap-4 p-4 pt-2 font-bold sm:grid sm:grid-cols-2 sm:px-6">
+          <h3 className="p-4 text-base font-bold">{roomType.name}</h3>
+          <div className="flex flex-col gap-2 p-4 pt-0 font-bold sm:grid sm:grid-cols-2 sm:gap-4 sm:px-6">
             <div className="flex items-center gap-4 sm:border-r sm:flex-col sm:items-start">
-              <p className="text-sm text-gray-500 sm:text-base">チェックイン</p>
+              <p className="text-gray-500 sm:text-base">チェックイン</p>
               <p>{formatDate(room.check_in_date)}</p>
             </div>
             <div className="flex items-center gap-4 sm:pl-2 sm:flex-col sm:items-start">
-              <p className="text-sm text-gray-500 sm:text-base">チェックアウト</p>
+              <p className="text-gray-500 sm:text-base">チェックアウト</p>
               <p>{formatDate(room.check_out_date)}</p>
             </div>
           </div>
           <div className="flex items-center font-bold p-4 border-t border-gray-300">
             <p>宿泊料金合計</p>
-            <p className="ml-auto text-xl">{(room.total_price).toLocaleString()}円</p>
+            <p className="ml-auto text-base">{(room.total_price).toLocaleString()}円</p>
           </div>
         </div>
-        <Link href={`/`} className="block p-4 rounded-b-lg text-center bg-gray-700 text-white">詳細を見る &rarr;</Link>
+        <Link href={`/`} className="block p-3 rounded-b-lg text-center bg-gray-700 text-white sm:p-4">予約詳細へ &rarr;</Link>
       </li>
     );
   });
 
   return (
-    <ul className="mt-2 flex flex-col gap-4">
+    <ul className="flex flex-col gap-4">
       {roomList}
     </ul>
   );

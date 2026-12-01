@@ -28,6 +28,7 @@ export type Database = {
           total_price: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           check_in_date: string
           check_out_date: string
@@ -75,6 +76,7 @@ export type Database = {
           price_per_night: number
           slug: string
         }
+        ComputedFields: never
         Insert: {
           capacity?: number
           created_at?: string
@@ -104,6 +106,7 @@ export type Database = {
           room_number: string
           room_type_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -132,6 +135,7 @@ export type Database = {
           id: number
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -153,6 +157,7 @@ export type Database = {
           last_name: string | null
           last_name_kana: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           first_name?: string | null

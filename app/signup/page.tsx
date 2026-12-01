@@ -1,6 +1,7 @@
 'use client';
 import { useState, type SubmitEvent } from "react";
 import { Eye, EyeOff } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
 
 export default function SignupPage() {
 
@@ -22,7 +23,7 @@ export default function SignupPage() {
       setErrorMessage('パスワードが一致していません');
       return;
     }
-    if (password.length <= 8) {
+    if (password.length < 8) {
       setErrorMessage('パスワードは8文字以上で入力してください');
       return;
     }
@@ -32,7 +33,49 @@ export default function SignupPage() {
     }
 
     const formData = new FormData(e.currentTarget);
-    const firstName = String(formData.get('firstName'));
+    const lastName = String(formData.get('lastName') ?? '').trim();
+    const firstName = String(formData.get('firstName') ?? '').trim();
+    const lastNameKana = String(formData.get('lastNameKana') ?? '').trim();
+    const firstNameKana = String(formData.get('firstNameKana') ?? '').trim();
+    const email = String(formData.get('email') ?? '').trim();
+    console.log(`氏名：${lastName} ${firstName} (${lastNameKana} ${firstNameKana})`);
+    console.log(`メールアドレス：${email}`);
+
+    if (!lastName || !firstName || !lastNameKana || !firstNameKana) {
+      setErrorMessage('氏名とフリガナの両方を入力してください');
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setErrorMessage('正しいメールアドレスを入力してください');
+      return;
+    }
+
+    setIsLoading(true);
+
+    try {
+      const supabase = createClient();
+      const { error: signUpError } = await supabase.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+          data: {
+            last_name: lastName,
+            first_name: firstName,
+            last_name_kana: lastNameKana,
+            first_name_kana: firstNameKana,
+          }
+        }
+      });
+      if (signUpError) {
+        throw signUpError;
+      }
+    } catch (error) {
+      console.error(error);
+      setErrorMessage('登録処理中にエラーが発生しました。時間をおいてから再度お試しください');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -40,7 +83,7 @@ export default function SignupPage() {
       <h1 className="pl-3 mt-4 font-bold text-lg border-l-4 border-gray-700">新規会員登録</h1>
       <p className="mt-2 text-gray-500">アカウントを作成することでホテルの予約ができるようになります</p>
 
-      <form onSubmit={handleSignUp} className="mt-8">
+      <form onSubmit={handleSignUp} noValidate className="mt-8">
         <div className="flex gap-2">
           <label className="flex flex-col w-full">
             <span className="flex">姓<span className="ml-1 text-red-500 text-xs">*必須</span></span>
@@ -123,8 +166,10 @@ export default function SignupPage() {
         </div>
 
         <div className="mt-12">
-          {errorMessage && <p className="mb-1 text-red-500">※{errorMessage}</p>}
-          <button className="w-full p-3 text-white border border-gray-700 bg-gray-700 transition duration-300 hover:bg-white hover:text-gray-700">アカウントを作成</button>
+          {errorMessage && <p className="font-bold mb-1 text-red-500">{errorMessage}</p>}
+          <button type="submit" disabled={isLoading} className="w-full p-3 text-white border border-gray-700 bg-gray-700 transition duration-300 hover:bg-white hover:text-gray-700 disabled:bg-gray-400 disabled:border-gray-400">
+            {isLoading ? '読み込み中...' : 'アカウントを作成'}
+          </button>
         </div>
       </form>
 

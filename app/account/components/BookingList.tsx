@@ -66,7 +66,7 @@ export async function BookingList() {
           </div>
           <div className="flex items-center font-bold p-4 border-t border-gray-300">
             <p>宿泊料金合計</p>
-            <p className="ml-auto text-base">{(room.total_price).toLocaleString()}円</p>
+            <p className="ml-auto text-lg">{(room.total_price).toLocaleString()}円</p>
           </div>
         </div>
         <Link href={`/`} className="block p-3 rounded-b-lg text-center bg-gray-700 text-white sm:p-4">予約詳細へ &rarr;</Link>

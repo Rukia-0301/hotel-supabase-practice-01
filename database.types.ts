@@ -151,28 +151,28 @@ export type Database = {
       profiles: {
         Row: {
           created_at: string
-          first_name: string | null
-          first_name_kana: string | null
+          first_name: string
+          first_name_kana: string
           id: string
-          last_name: string | null
-          last_name_kana: string | null
+          last_name: string
+          last_name_kana: string
         }
         ComputedFields: never
         Insert: {
           created_at?: string
-          first_name?: string | null
-          first_name_kana?: string | null
+          first_name: string
+          first_name_kana: string
           id: string
-          last_name?: string | null
-          last_name_kana?: string | null
+          last_name: string
+          last_name_kana: string
         }
         Update: {
           created_at?: string
-          first_name?: string | null
-          first_name_kana?: string | null
+          first_name?: string
+          first_name_kana?: string
           id?: string
-          last_name?: string | null
-          last_name_kana?: string | null
+          last_name?: string
+          last_name_kana?: string
         }
         Relationships: []
       }

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from "next/link";
-import { UserRound, CircleUserRound, UserRoundPlus, LogIn, LogOut } from "lucide-react";
+import { UserRound, UserRoundPlus, House, LogIn, LogOut } from "lucide-react";
 import { useState, useEffect } from "react";
 import styles from './Header.module.css';
 import { createClient } from "@/lib/supabase/client";
@@ -26,31 +26,88 @@ export function Header() {
 }
 
 function AccountMenus() {
+  const [isLoading, setIsLoading] = useState(true);
+  const [userId, setUserId] = useState<string | null>(null);
+  const [fullName, setFullName] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
+
   useEffect(() => {
     const getUser = async () => {
-      const supabase = await createClient();
-      const {data: userData, error: userDataError} = await supabase.auth.getClaims();
-      if (!userData || userDataError) {
-        return;
-      }
-      const userId = userData.claims.sub;
+      try {
+        const supabase = createClient();
+        const { data: userData, error: userDataError } = await supabase.auth.getClaims();
+        if (userDataError) {
+          if (userDataError.name === 'AuthSessionMissingError') {
+            return;
+          }
+          throw userDataError;
+        }
+        if (!userData) {
+          return;
+        }
+        const id = userData.claims.sub;
+        if (!id) {
+          return;
+        }
+        setUserId(id);
 
-      const {data: userMetaData, error: userMetaDataError} = await supabase
-        .from('profiles')
-        .select('*')
-      ;
+        const { data: userMetaData, error: userMetaDataError } = await supabase
+          .from('profiles')
+          .select('*')
+          .eq('id', id)
+          .single()
+          ;
+        if (userMetaDataError) {
+          throw userMetaDataError;
+        }
+        if (!userMetaData) {
+          throw new Error('プロフィールが存在しません');
+        }
+        setFullName(`${userMetaData.last_name} ${userMetaData.first_name}`);
+      } catch (error) {
+        console.error(error);
+        setErrorMessage('アカウント情報を取得できませんでした');
+      } finally {
+        setIsLoading(false);
+      }
     };
+
+    getUser();
   }, []);
+
   return (
     <>
-      <button className="flex items-center gap-2 font-bold text-left p-3 border-b border-stone-300 hover:bg-stone-200">
-        <LogIn />
-        ログイン
-      </button>
+      <div className="border-b border-stone-300">
+        {isLoading ?
+          <p className="p-3 text-center text-xs text-stone-400">読み込み中...</p> : errorMessage ?
+            <p className="p-3 text-red-400">{errorMessage}</p> : userId && fullName &&
+            <div className="px-5 py-3">
+              <span className="text-xs text-stone-400">ログイン中</span>
+              <p className="font-bold">{fullName}<span className="ml-3">様</span></p>
+            </div>
+        }
+      </div>
+      {userId ?
+        <button className="flex items-center gap-2 font-bold text-left p-3 border-b border-stone-300 hover:bg-stone-200">
+          <House />
+          マイページ
+        </button> :
+        <button className="flex items-center gap-2 font-bold text-left p-3 border-b border-stone-300 hover:bg-stone-200">
+          <LogIn />
+          ログイン
+        </button>
+      }
+      {userId ?
+      <button className="flex items-center gap-2 font-bold text-left p-3 hover:bg-stone-200">
+        <LogOut />
+        ログアウト
+      </button> :
       <button className="flex items-center gap-2 font-bold text-left p-3 hover:bg-stone-200">
         <UserRoundPlus />
         新規会員登録
       </button>
+    }
+      
     </>
   );
 }

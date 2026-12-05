@@ -14,10 +14,10 @@
 }
 
 .menuRotate {
-  rotate: 90deg;
+  transform: rotate(90deg);
   transition: .3s;
 }
 
 .accountOpen .menuRotate {
-  transform: rotate(-180deg)
+  transform: rotate(-90deg) translateY(-15%);
 }

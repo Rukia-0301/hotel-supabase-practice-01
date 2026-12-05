@@ -5,6 +5,7 @@ import { UserRound, UserRoundPlus, House, LogIn, LogOut } from "lucide-react";
 import { useState, useEffect } from "react";
 import styles from './Header.module.css';
 import { createClient } from "@/lib/supabase/client";
+import { createPortal } from "react-dom";
 
 export function Header() {
   const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
@@ -17,7 +18,7 @@ export function Header() {
           <UserRound />
           <span className={`${styles.menuRotate} font-bold`}>&gt;</span>
         </button>
-        <div className={`${styles.accountMenu} absolute right-0 top-[50px] flex flex-col rounded-md w-48 border border-stone-300 bg-stone-100 text-stone-600 sm:top-[55px]`}>
+        <div className={`${styles.accountMenu} absolute right-0 top-[50px] flex flex-col rounded-md overflow-hidden w-48 border border-stone-300 bg-stone-50 text-stone-600 sm:top-[55px]`}>
           <AccountMenus />
         </div>
       </div>
@@ -27,34 +28,43 @@ export function Header() {
 
 function AccountMenus() {
   const [isLoading, setIsLoading] = useState(true);
-  const [userId, setUserId] = useState<string | null>(null);
+  const [userId, setUserId] = useState<string | null | undefined>(undefined);
   const [fullName, setFullName] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
+  const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
 
   useEffect(() => {
+    const supabase = createClient();
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      setUserId(session?.user.id ?? null);
+    });
+
+    return () => {
+      data.subscription.unsubscribe();
+    }
+  }, []);
+
+  useEffect(() => {
+    setFullName('');
+    setErrorMessage('');
+    if (userId === undefined) {
+      return;
+    }
+    if (userId === null) {
+      setIsLoading(false);
+      return;
+    }
+
+    setIsLoading(true);
+
     const getUser = async () => {
       try {
         const supabase = createClient();
-        const { data: userData, error: userDataError } = await supabase.auth.getClaims();
-        if (userDataError) {
-          if (userDataError.name === 'AuthSessionMissingError') {
-            return;
-          }
-          throw userDataError;
-        }
-        if (!userData) {
-          return;
-        }
-        const id = userData.claims.sub;
-        if (!id) {
-          return;
-        }
-        setUserId(id);
 
         const { data: userMetaData, error: userMetaDataError } = await supabase
           .from('profiles')
           .select('*')
-          .eq('id', id)
+          .eq('id', userId)
           .single()
           ;
         if (userMetaDataError) {
@@ -73,41 +83,63 @@ function AccountMenus() {
     };
 
     getUser();
-  }, []);
+  }, [userId]);
+
+  const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+    if (e.target === e.currentTarget) {
+      setIsLogoutModalOpen(false);
+    }
+  };
 
   return (
     <>
       <div className="border-b border-stone-300">
         {isLoading ?
           <p className="p-3 text-center text-xs text-stone-400">読み込み中...</p> : errorMessage ?
-            <p className="p-3 text-red-400">{errorMessage}</p> : userId && fullName &&
-            <div className="px-5 py-3">
-              <span className="text-xs text-stone-400">ログイン中</span>
-              <p className="font-bold">{fullName}<span className="ml-3">様</span></p>
-            </div>
+            <p className="p-3 text-red-400">{errorMessage}</p> : !userId ?
+              <p className="p-3 text-sm text-stone-400">ログイン または 新規会員登録をしてください</p> : !fullName ?
+                <p className="p-3 text-sm text-stone-400">表示できるプロフィール情報がありません</p> :
+                <div className="px-5 py-3">
+                  <span className="text-xs text-stone-400">ログイン中</span>
+                  <p className="font-bold">{fullName}<span className="ml-3">様</span></p>
+                </div>
         }
       </div>
       {userId ?
-        <button className="flex items-center gap-2 font-bold text-left p-3 border-b border-stone-300 hover:bg-stone-200">
+        <Link href={`/account`} className="flex items-center gap-2 font-bold text-left p-3 border-b border-stone-300 hover:bg-stone-200">
           <House />
           マイページ
-        </button> :
+        </Link> :
         <button className="flex items-center gap-2 font-bold text-left p-3 border-b border-stone-300 hover:bg-stone-200">
           <LogIn />
           ログイン
         </button>
       }
       {userId ?
-      <button className="flex items-center gap-2 font-bold text-left p-3 hover:bg-stone-200">
-        <LogOut />
-        ログアウト
-      </button> :
-      <button className="flex items-center gap-2 font-bold text-left p-3 hover:bg-stone-200">
-        <UserRoundPlus />
-        新規会員登録
-      </button>
-    }
-      
+        <button onClick={() => {setIsLogoutModalOpen(true)}} className="flex items-center gap-2 font-bold text-left p-3 text-orange-700 hover:bg-stone-200">
+          <LogOut />
+          ログアウト
+        </button> :
+        <button className="flex items-center gap-2 font-bold text-left p-3 hover:bg-stone-200">
+          <UserRoundPlus />
+          新規会員登録
+        </button>
+      }
+
+      {isLogoutModalOpen && createPortal(
+        <div onClick={handleBackdropClick} className="fixed z-50 inset-0 flex items-center justify-center bg-gray-950/40 cursor-pointer">
+          <div className="flex flex-col rounded-md mx-4 max-w-md overflow-hidden bg-white cursor-auto">
+            <div className="p-10 my-auto text-center">
+              <p className=" font-bold">ログアウトしますか？</p>
+              <p className="text-xs mt-1 text-gray-500 sm:text-sm">ログアウトしても予約がキャンセルされることはありません</p>
+            </div>
+            <div className="flex justify-around border-t border-gray-200">
+              <button onClick={() => {setIsLogoutModalOpen(false)}} className="w-full py-4 border-r border-gray-200 transition duration-300 hover:bg-gray-200">キャンセル</button>
+              <button className="w-full py-4 text-red-600 transition duration-300 hover:bg-gray-200">ログアウト</button>
+            </div>
+          </div>
+        </div>, document.body)
+      }
     </>
   );
 }

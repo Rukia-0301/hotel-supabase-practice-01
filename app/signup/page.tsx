@@ -46,7 +46,7 @@ export default function SignupPage() {
       return;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!/^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/.test(email)) {
       setErrorMessage('正しいメールアドレスを入力してください');
       return;
     }
@@ -86,30 +86,30 @@ export default function SignupPage() {
       <form onSubmit={handleSignUp} noValidate className="mt-8">
         <div className="flex gap-2">
           <label className="flex flex-col w-full">
-            <span className="flex">姓<span className="ml-1 text-red-500 text-xs">*必須</span></span>
+            <span className="flex font-medium">姓<span className="ml-1 text-red-500 text-xs">*必須</span></span>
             <input type="text" name="lastName" required placeholder="山田" className="w-full py-1 px-2 rounded-md border border-gray-300" />
           </label>
           <label className="flex flex-col w-full">
-            <span className="flex">名<span className="ml-1 text-red-500 text-xs">*必須</span></span>
+            <span className="flex font-medium">名<span className="ml-1 text-red-500 text-xs">*必須</span></span>
             <input type="text" name="firstName" required placeholder="太郎" className="w-full py-1 px-2 rounded-md border border-gray-300" />
           </label>
         </div>
         <div className="flex gap-2 mt-4">
           <label className="flex flex-col w-full">
-            <span className="flex">セイ<span className="ml-1 text-red-500 text-xs">*必須</span></span>
+            <span className="flex font-medium">セイ<span className="ml-1 text-red-500 text-xs">*必須</span></span>
             <input type="text" name="lastNameKana" required placeholder="ヤマダ" className="w-full py-1 px-2 rounded-md border border-gray-300" />
           </label>
           <label className="flex flex-col w-full">
-            <span className="flex">メイ<span className="ml-1 text-red-500 text-xs">*必須</span></span>
+            <span className="flex font-medium">メイ<span className="ml-1 text-red-500 text-xs">*必須</span></span>
             <input type="text" name="firstNameKana" required placeholder="タロウ" className="w-full py-1 px-2 rounded-md border border-gray-300" />
           </label>
         </div>
         <label className="mt-10 flex flex-col w-full">
-          <span className="flex">メールアドレス<span className="ml-1 text-red-500 text-xs">*必須</span></span>
+          <span className="flex font-medium">メールアドレス<span className="ml-1 text-red-500 text-xs">*必須</span></span>
           <input type="email" name="email" required placeholder="example@email.com" className="w-full py-1 px-2 rounded-md border border-gray-300" />
         </label>
         <div className="mt-4 flex flex-col w-full">
-          <label htmlFor="password">
+          <label htmlFor="password" className="font-medium">
             パスワード
             <span className="ml-1 text-red-500 text-xs">
               *必須
@@ -145,7 +145,7 @@ export default function SignupPage() {
         </div>
         <div className="mt-4 flex flex-col w-full">
           <label htmlFor="confirm-password">
-            <span className="flex">パスワード（確認用）<span className="ml-1 text-red-500 text-xs">*必須</span></span>
+            <span className="flex font-medium">パスワード（確認用）<span className="ml-1 text-red-500 text-xs">*必須</span></span>
           </label>
           <div className="relative">
             <input
@@ -166,7 +166,7 @@ export default function SignupPage() {
         </div>
 
         <div className="mt-12">
-          {errorMessage && <p className="font-bold mb-1 text-red-500">{errorMessage}</p>}
+          {errorMessage && <p className="font-bold mb-1 text-red-600">{errorMessage}</p>}
           <button type="submit" disabled={isLoading} className="w-full p-3 text-white border border-gray-700 bg-gray-700 transition duration-300 hover:bg-white hover:text-gray-700 disabled:bg-gray-400 disabled:border-gray-400">
             {isLoading ? '読み込み中...' : 'アカウントを作成'}
           </button>

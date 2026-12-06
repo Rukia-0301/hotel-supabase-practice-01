@@ -76,12 +76,12 @@ export function DateSearch({ initialCheckIn = '', initialCheckOut = '', initialG
   return (
     <div className="flex flex-col items-start gap-4 mb-4">
       <label className="flex flex-col items-start">
-        <p className="inline-block font-bold">チェックイン</p>
-        <input type="date" min={todayString} value={checkInDate} onChange={handleCheckInDateChange} className="px-4 py-2 border border-gray-400 rounded-full cursor-pointer" />
+        <p className="inline-block mb-1 font-bold">チェックイン</p>
+        <input type="date" min={todayString} value={checkInDate} onChange={handleCheckInDateChange} className="px-4 py-2 text-base bg-white border border-gray-400 rounded-full cursor-pointer" />
       </label>
       <label className="flex flex-col items-start">
-        <p className="inline-block font-bold">チェックアウト</p>
-        <input type="date" min={defaultMinCheckOutDate} value={checkOutDate} onChange={handleCheckOutDateChange} className="px-4 py-2 border border-gray-400 rounded-full cursor-pointer" />
+        <p className="inline-block mb-1 font-bold">チェックアウト</p>
+        <input type="date" min={defaultMinCheckOutDate} value={checkOutDate} onChange={handleCheckOutDateChange} className="px-4 py-2 bg-white text-base border border-gray-400 rounded-full cursor-pointer" />
       </label>
     </div>
   );

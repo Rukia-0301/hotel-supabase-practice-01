@@ -1,11 +1,11 @@
 import "./globals.css";
-import { Noto_Sans_JP } from "next/font/google";
+import { Noto_Sans_JP } from "next/font/google"
 import { Header } from "@/components/Header";
 
 const notoSansJP = Noto_Sans_JP({
-  weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
   variable: "--font-noto-sans-jp",
-  display: "swap",
 });
 
 export const metadata = {
@@ -20,9 +20,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ja" className="overflow-y-scroll">
-      <body className={`${notoSansJP.variable} min-h-screen flex flex-col`}>
+      <body className={`${notoSansJP.variable} tracking-wide min-h-screen flex flex-col`}>
         <Header />
-        <main className="flex-1 flex-col main max-w-xl w-11/12 mx-auto pt-6 mt-14 mb-10 flex">
+        <main className="flex-1 flex-col main max-w-xl w-11/12 mx-auto mt-14 mb-10 flex sm:mt-16">
           {children}
         </main>
         <footer className="bg-[#223670] py-2">

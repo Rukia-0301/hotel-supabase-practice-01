@@ -19,5 +19,5 @@
 }
 
 .accountOpen .menuRotate {
-  transform: rotate(-90deg) translateY(-15%);
+  transform: rotate(-90deg) translateY(-2px);
 }

@@ -6,7 +6,7 @@ import { BookingHistory } from "./components/BookingHistory";
 export default function Account() {
   return (
     <>
-      <h1 className="font-bold text-xl">マイページ</h1>
+      <h1 className="mt-3 font-bold text-xl sm:mt-6">マイページ</h1>
       <p className="text-sm text-gray-500">ご予約の確認 ・ 管理</p>
 
       <h2 className="mt-8 text-base font-bold">ご予約一覧</h2>

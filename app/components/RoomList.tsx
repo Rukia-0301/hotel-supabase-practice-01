@@ -54,18 +54,18 @@ export async function RoomList({ checkIn = '', checkOut = '', guests = '2' }: Ro
         <Link href={`/booking/${room.slug}?${bookingParams}`}>
           <div className="bg-gray-400 w-full h-60 rounded-md"></div>
           <div className="flex items-start gap-2 mt-4">
-            <h2 className="font-bold sm:text-xl">{room.name}</h2>
+            <h2 className="text-base font-bold sm:text-xl">{room.name}</h2>
               {
                 remainingRooms <= 0 ?
-                <p className="flex-shrink-0 text-sm ml-auto font-bold py-1 px-3 rounded-full bg-red-100 text-red-700 sm:text-base">満室</p> :
+                <p className="flex-shrink-0 text-xs ml-auto font-bold py-1 px-3 rounded-full bg-red-100 text-red-700 sm:text-base">満室</p> :
                 remainingRooms < totalRooms / 3 || remainingRooms <= 1 ?
-                <p className="flex-shrink-0 text-sm ml-auto font-bold py-1 px-3 rounded-full bg-orange-100 text-orange-700 sm:text-base">残り{remainingRooms}部屋</p> :
-                <p className="flex-shrink-0 text-sm ml-auto font-bold py-1 px-3 rounded-full bg-green-100 text-green-700 sm:text-base">残り{remainingRooms}部屋</p>
+                <p className="flex-shrink-0 text-xs ml-auto font-bold py-1 px-3 rounded-full bg-orange-100 text-orange-700 sm:text-base">残り{remainingRooms}部屋</p> :
+                <p className="flex-shrink-0 text-xs ml-auto font-bold py-1 px-3 rounded-full bg-green-100 text-green-700 sm:text-base">残り{remainingRooms}部屋</p>
               }
           </div>
           <div className="flex items-center mt-4">
             <p className="text-gray-500">人数：{room.capacity <= 1 ? room.capacity : `1～${room.capacity}`}名</p>
-            <p className="flex items-center gap-2 ml-auto text-lg font-bold sm:text-xl"><span className="text-base sm:text-lg">1名 /</span>&yen;{formatNumber(room.price_per_night * diffDays)} ～</p>
+            <p className="flex-shrink-0 flex items-center gap-2 ml-auto text-lg font-bold sm:text-xl"><span className="text-base sm:text-lg">1名 /</span>&yen;{formatNumber(room.price_per_night * diffDays)} ～</p>
           </div>
         </Link>
       </li>

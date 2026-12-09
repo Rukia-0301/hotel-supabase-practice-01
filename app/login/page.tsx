@@ -54,17 +54,18 @@ export default function LoginPage() {
       let destination = '/';
       try {
         const url = new URL(redirectTo, window.location.origin); //解析したいURLと基準となるURLを渡す
-        if (
-          url.origin === window.location.origin
-        ) {}
+        if (url.origin === window.location.origin && !url.pathname.startsWith('//')) {
+          destination = url.pathname + url.search + url.hash;
+        }
       } catch {}
+
+      router.replace(destination);
 
     } catch(error) {
       console.error(error);
       setErrorMessage('エラーが発生しました。もう一度お試しください');
     } finally{
       setIsLoading(false);
-      
     }
   };
 

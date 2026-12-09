@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { UserRound, UserRoundPlus, House, LogIn, LogOut, CircleCheck } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import styles from './Header.module.css';
 import { createClient } from "@/lib/supabase/client";
 import { createPortal } from "react-dom";
@@ -20,7 +20,9 @@ export function Header() {
           <span className={`${styles.menuRotate} font-bold text-base`}>&gt;</span>
         </button>
         <div className={`${styles.accountMenu} absolute right-0 top-[50px] flex flex-col rounded-md overflow-hidden w-48 border border-stone-300 bg-stone-50 text-stone-600 sm:top-[55px] sm:w-60`}>
-          <AccountMenus />
+          <Suspense>
+            <AccountMenus />
+          </Suspense>
         </div>
       </div>
     </header>

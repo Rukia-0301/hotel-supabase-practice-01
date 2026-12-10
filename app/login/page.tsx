@@ -78,7 +78,7 @@ export default function LoginPage() {
         <form onSubmit={handleLogin} noValidate className="mt-6">
           <label className="flex flex-col w-full">
             <span className="flex font-medium">メールアドレス</span>
-            <input type="email" name="email" required placeholder="example@email.com" className="w-full py-1 px-2 rounded-md border border-gray-300" />
+            <input type="email" name="email" required placeholder="example@email.com" className="w-full py-2 px-3 rounded-md text-base border border-gray-300" />
           </label>
           <div className="mt-4 flex flex-col w-full">
             <label htmlFor="password" className="font-medium">
@@ -91,7 +91,7 @@ export default function LoginPage() {
                 name="password"
                 placeholder="パスワードを入力"
                 required
-                className="w-full py-1 pl-2 pr-10 rounded-md border border-gray-300"
+                className="w-full py-2 pl-3 pr-10 rounded-md text-base border border-gray-300"
               />
               <button
                 type="button"

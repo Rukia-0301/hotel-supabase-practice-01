@@ -68,8 +68,7 @@ export async function BookingData({params}: BookingData) {
 
   return (
     <>
-      {/* <p className="text-gray-500 mb-4">予約ID： {bookingData.id}</p> */}
-      <dl className="grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-[max-content_1fr]">
+      <dl className="grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-[max-content_1fr] sm:gap-y-4">
         <dt className="font-bold">客室名</dt>
         <dd className="pb-4 border-b border-gray-300 sm:border-0 sm:pb-0"><span className="hidden px-[1px] h-full mr-4 bg-gray-300 sm:inline"></span>{roomTypeData.name}</dd>
         <dt className="mt-2 font-bold sm:mt-0">人数</dt>
@@ -83,7 +82,7 @@ export async function BookingData({params}: BookingData) {
         <dt className="mt-2 font-bold sm:mt-0">料金</dt>
         <dd className="pb-4 border-b border-gray-300 sm:border-0 sm:pb-0"><span className="hidden px-[1px] h-full mr-4 bg-gray-300 sm:inline"></span>{Number(bookingData.total_price).toLocaleString()} 円</dd>
       </dl>
-      <Link href={`/account`} className="block w-full text-center mt-12 p-3 font-bold border border-gray-700 bg-gray-700 text-white">マイページへ</Link>
+      <Link href={`/account`} className="block w-full text-center mt-12 p-3 border border-gray-700 bg-gray-700 text-white">マイページへ</Link>
       <Link href={`/`} className="block w-full text-center mt-4 p-3 text-[#bf4d36] border border-[#bf4d36]">予約内容を変更 ・ キャンセル</Link>
     </>
   );

@@ -21,7 +21,7 @@ export function Header() {
         </button>
         <div className={`${styles.accountMenu} absolute right-0 top-[50px] flex flex-col rounded-md overflow-hidden w-48 border border-stone-300 bg-stone-50 text-stone-600 sm:top-[55px] sm:w-60`}>
           <Suspense>
-            <AccountMenus />
+            <AccountMenus onClose={() => setIsAccountMenuOpen(false)} />
           </Suspense>
         </div>
       </div>
@@ -29,7 +29,12 @@ export function Header() {
   );
 }
 
-function AccountMenus() {
+type AccountMenusProps = {
+  onClose: () => void;
+};
+
+
+function AccountMenus({onClose}: AccountMenusProps) {
   const [isLoading, setIsLoading] = useState(true);
   const [userId, setUserId] = useState<string | null | undefined>(undefined);
   const [fullName, setFullName] = useState('');
@@ -105,6 +110,7 @@ function AccountMenus() {
       redirectTo
     });
 
+    onClose();
     router.push(`/login?${params.toString()}`);
   };
 
@@ -142,7 +148,7 @@ function AccountMenus() {
         }
       </div>
       {userId ?
-        <Link href={`/account`} className="flex items-center gap-2 font-medium text-left p-3 border-b border-stone-300 hover:bg-stone-200">
+        <Link href={`/account`} onClick={onClose} className="flex items-center gap-2 font-medium text-left p-3 border-b border-stone-300 hover:bg-stone-200">
           <House />
           マイページ
         </Link> :
@@ -156,7 +162,7 @@ function AccountMenus() {
           <LogOut />
           ログアウト
         </button> :
-        <Link href={`/signup`} className="flex items-center gap-2 font-medium text-left p-3 hover:bg-stone-200">
+        <Link href={`/signup`} onClick={onClose} className="flex items-center gap-2 font-medium text-left p-3 hover:bg-stone-200">
           <UserRoundPlus />
           新規会員登録
         </Link>

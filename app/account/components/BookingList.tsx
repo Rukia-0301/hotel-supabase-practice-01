@@ -55,12 +55,12 @@ export async function BookingList() {
         <div className="border-x border-gray-300">
           <h3 className="p-4 text-base font-bold">{roomType.name}</h3>
           <div className="flex flex-col gap-2 p-4 pt-0 font-bold sm:grid sm:grid-cols-2 sm:gap-4 sm:px-6">
-            <div className="flex items-center gap-4 sm:border-r sm:flex-col sm:items-start">
-              <p className="text-gray-500 sm:text-base">チェックイン</p>
+            <div className="flex items-center gap-6 sm:border-r sm:flex-col sm:items-start sm:gap-2">
+              <p className="text-gray-500 sm:text-sm">チェックイン</p>
               <p>{formatDate(room.check_in_date)}</p>
             </div>
-            <div className="flex items-center gap-4 sm:pl-2 sm:flex-col sm:items-start">
-              <p className="text-gray-500 sm:text-base">チェックアウト</p>
+            <div className="flex items-center gap-6 sm:pl-2 sm:flex-col sm:items-start sm:gap-2">
+              <p className="text-gray-500 sm:text-sm">チェックアウト</p>
               <p>{formatDate(room.check_out_date)}</p>
             </div>
           </div>

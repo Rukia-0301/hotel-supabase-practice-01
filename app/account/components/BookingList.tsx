@@ -50,7 +50,7 @@ export async function BookingList() {
     if (!roomType) return null;
 
     return (
-      <li key={room.id} className="">
+      <li key={room.id}>
         <div className="w-full h-48 rounded-t-lg bg-gray-400"></div>
         <div className="border-x border-gray-300">
           <h3 className="p-4 text-base font-bold">{roomType.name}</h3>
@@ -69,7 +69,7 @@ export async function BookingList() {
             <p className="ml-auto text-lg">{(room.total_price).toLocaleString()}円</p>
           </div>
         </div>
-        <Link href={`/`} className="block p-3 rounded-b-lg text-center bg-gray-700 text-white sm:p-4">予約詳細へ &rarr;</Link>
+        <Link href={`/`} className="block p-3 rounded-b-lg text-center bg-gray-700 text-white sm:p-4">予約詳細へ</Link>
       </li>
     );
   });

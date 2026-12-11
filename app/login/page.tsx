@@ -49,7 +49,7 @@ export default function LoginPage() {
         throw error;
       }
       const params = new URLSearchParams(window.location.search);
-      const redirectTo = params.get('redirectTo') ?? '/';
+      const redirectTo = params.get('next') ?? '/';
 
       let destination = '/';
       try {

@@ -89,7 +89,7 @@ export default function RoomPage({ room, checkIn = '', checkOut = '', guests = '
         />
         <label className="flex flex-col items-start mb-4">
           <p className="inline-block font-bold">人数</p>
-          <select name="guests" onChange={(e) => { setGuestsString(e.currentTarget.value.toString()) }} value={guestsString} className="p-2 w-32 border border-gray-400 cursor-pointer">
+          <select name="guests" onChange={(e) => { setGuestsString(e.currentTarget.value.toString()) }} value={guestsString} className="p-2 w-32 border border-gray-400 bg-white cursor-pointer">
             {createGuestOptions()}
           </select>
         </label>

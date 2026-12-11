@@ -107,7 +107,7 @@ function AccountMenus({onClose}: AccountMenusProps) {
   const handleLoginClick = () => {
     const redirectTo = pathname + window.location.search;
     const params = new URLSearchParams({
-      redirectTo
+      next: redirectTo
     });
 
     onClose();
@@ -124,6 +124,7 @@ function AccountMenus({onClose}: AccountMenusProps) {
         throw error;
       }
       setIsLogoutModalOpen(false);
+      onClose();
       setIsLogoutSuccessModalOpen(true);
       router.replace('/');
 

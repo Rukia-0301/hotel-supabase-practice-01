@@ -1,0 +1,39 @@
+import { createClient } from "@/lib/supabase/server";
+import Link from "next/link";
+
+export async function AccountInfo() {
+  const supabase = await createClient();
+  const { data: userData, error: userDataError } = await supabase.auth.getClaims();
+  if (!userData || userDataError) {
+    console.error('データの取得に失敗しました');
+    return <p className="my-4 text-center">データの取得に失敗しました</p>
+  }
+  const userId = userData.claims.sub;
+
+  const { data: userProfileData, error: userProfileDataError } = await supabase
+    .from('profiles')
+    .select('*')
+    .eq('id', userId)
+    .single()
+    ;
+  if (!userProfileData || userProfileDataError) {
+    console.error('アカウント情報の取得に失敗しました');
+    return <p className="my-4 text-center">アカウント情報の取得に失敗しました</p>
+  }
+
+  return (
+    <>
+      <div className="p-4 rounded-lg border border-gray-300">
+        <div className="pb-4 border-b border-gray-300 sm:flex sm:items-center sm:gap-4">
+          <p className="text-xs text-gray-500 sm:text-sm">お名前</p>
+          <p className="mt-1">{userProfileData.last_name} {userProfileData.first_name}</p>
+        </div>
+        <div className="pt-4 sm:flex sm:items-center sm:gap-4">
+          <p className="text-xs text-gray-500 sm:text-sm">メールアドレス</p>
+          <p className="mt-1">{userProfileData.email}</p>
+        </div>
+      </div>
+      <Link href={`/`} className="mt-4 block p-3 rounded-lg text-center bg-gray-700 text-white sm:p-4">アカウント情報を変更</Link>
+    </>
+  );
+}

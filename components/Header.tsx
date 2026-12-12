@@ -1,7 +1,7 @@
 'use client';
 
 import Link from "next/link";
-import { UserRound, UserRoundPlus, House, LogIn, LogOut, CircleCheck } from "lucide-react";
+import { UserRound, UserRoundPlus, House, LogIn, LogOut, CircleCheck, ChevronDown } from "lucide-react";
 import { useState, useEffect, Suspense } from "react";
 import styles from './Header.module.css';
 import { createClient } from "@/lib/supabase/client";
@@ -15,9 +15,9 @@ export function Header() {
     <header className="fixed z-10 flex items-center w-full backdrop-blur-md bg-white/50 pl-4 pr-2 shadow-sm shadow-gray-700/50">
       <Link href='/' className="text-gray-700 font-bold text-lg/[48px] sm:text-xl/[55px]">HOTEL MagicaL</Link>
       <div className={`ml-auto relative select-none ${isAccountMenuOpen ? `${styles.accountOpen}` : ''}`}>
-        <button type="button" onClick={() => setIsAccountMenuOpen((prev) => !prev)} aria-label="アカウントメニュー" className="flex gap-1 p-1">
+        <button type="button" onClick={() => setIsAccountMenuOpen((prev) => !prev)} aria-label="アカウントメニュー" className="flex items-center gap-[2px] p-1">
           <UserRound />
-          <span className={`${styles.menuRotate} font-bold text-base`}>&gt;</span>
+          <ChevronDown size={20} className={`${styles.menuRotate}`} />
         </button>
         <div className={`${styles.accountMenu} absolute right-0 top-[50px] flex flex-col rounded-md overflow-hidden w-48 border border-stone-300 bg-stone-50 text-stone-600 sm:top-[55px] sm:w-60`}>
           <Suspense>

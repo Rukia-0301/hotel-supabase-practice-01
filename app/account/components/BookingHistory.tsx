@@ -54,8 +54,8 @@ export async function BookingHistory() {
           <div className="flex-1 flex gap-3">
             <div className="flex-1 bg-gray-400"></div>
             <div className="flex-[2] p-1 sm:flex-[3]">
-              <h3 className="font-bold">{roomType.name}</h3>
-              <div className="flex flex-col text-xs sm:flex-row sm:text-base">
+              <h3 className="font-medium">{roomType.name}</h3>
+              <div className="mt-1 flex flex-col text-xs sm:flex-row sm:text-base">
                 <p>{formatDate(room.check_in_date)}</p>
                 <p><span className="mr-1 sm:mx-2">～</span>{formatDate(room.check_out_date)}</p>
               </div>

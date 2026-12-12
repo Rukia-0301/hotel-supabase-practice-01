@@ -87,14 +87,14 @@ export default function RoomPage({ room, checkIn = '', checkOut = '', guests = '
           initialCheckOut={checkOut}
           initialGuests={guestsString}
         />
-        <label className="flex flex-col items-start mb-4">
-          <p className="inline-block font-bold">人数</p>
+        <label className="flex flex-col items-start">
+          <p className="mb-1 inline-block font-bold">人数</p>
           <select name="guests" onChange={(e) => { setGuestsString(e.currentTarget.value.toString()) }} value={guestsString} className="p-2 w-32 border border-gray-400 bg-white cursor-pointer">
             {createGuestOptions()}
           </select>
         </label>
       </div>
-      <div className="text-right mt-10 mx-4 mb-4">
+      <div className="text-right mt-14 mx-4 mb-4">
         <p className="text-gray-500 mb-2">
           {formatNumber(Number(room.price_per_night) * Number(guestsString))}円 &times; {formatNumber(diffDays)}泊 {formatNumber(diffDays + 1)}日
         </p>

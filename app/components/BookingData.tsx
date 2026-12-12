@@ -16,7 +16,7 @@ export async function BookingData({params}: BookingData) {
     return;
   }
 
-  const userId = await userData.claims.sub;
+  const userId = userData.claims.sub;
 
   if(!userId) {
     return (
@@ -27,7 +27,7 @@ export async function BookingData({params}: BookingData) {
     );
   }
 
-  let {bookingId} = await params;
+  const {bookingId} = await params;
 
   const {data: bookingData, error: bookingDataError} = await supabase
     .from('01__bookings')
@@ -45,7 +45,6 @@ export async function BookingData({params}: BookingData) {
     );
   }
 
-  bookingId = bookingData.id;
   const roomTypeId = bookingData.room_type_id;
 
   const {data: roomTypeData, error: roomTypeDataError} = await supabase
@@ -68,22 +67,20 @@ export async function BookingData({params}: BookingData) {
 
   return (
     <>
-      <dl className="grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-[max-content_1fr] sm:gap-y-4">
+      <dl className="grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-[max-content_1fr] sm:gap-y-4 sm:gap-x-8">
         <dt className="font-bold">客室名</dt>
-        <dd className="pb-4 border-b border-gray-300 sm:border-0 sm:pb-0"><span className="hidden px-[1px] h-full mr-4 bg-gray-300 sm:inline"></span>{roomTypeData.name}</dd>
-        <dt className="mt-2 font-bold sm:mt-0">人数</dt>
-        <dd className="pb-4 border-b border-gray-300 sm:border-0 sm:pb-0"><span className="hidden px-[1px] h-full mr-4 bg-gray-300 sm:inline"></span>{bookingData.guests_count}名</dd>
+        <dd className="pb-4 border-b border-gray-300 sm:border-0 sm:pb-0"><span className="hidden pl-[1px] h-full mr-6 bg-gray-400 sm:inline"></span>{roomTypeData.name}</dd>
         <dt className="mt-2 font-bold sm:mt-0">チェックイン</dt>
-        <dd className="pb-4 border-b border-gray-300 sm:border-0 sm:pb-0"><span className="hidden px-[1px] h-full mr-4 bg-gray-300 sm:inline"></span>{formatDate(bookingData.check_in_date)}　15:00 ～</dd>
+        <dd className="pb-4 border-b border-gray-300 sm:border-0 sm:pb-0"><span className="hidden pl-[1px] h-full mr-6 bg-gray-400 sm:inline"></span>{formatDate(bookingData.check_in_date)}<span className="mr-4"></span>15:00 ～</dd>
         <dt className="mt-2 font-bold sm:mt-0">チェックアウト</dt>
-        <dd className="pb-4 border-b border-gray-300 sm:border-0 sm:pb-0"><span className="hidden px-[1px] h-full mr-4 bg-gray-300 sm:inline"></span>{formatDate(bookingData.check_out_date)}　11:00</dd>
+        <dd className="pb-4 border-b border-gray-300 sm:border-0 sm:pb-0"><span className="hidden pl-[1px] h-full mr-6 bg-gray-400 sm:inline"></span>{formatDate(bookingData.check_out_date)}<span className="mr-4"></span>～ 11:00</dd>
         <dt className="mt-2 font-bold sm:mt-0">宿泊日数</dt>
-        <dd className="pb-4 border-b border-gray-300 sm:border-0 sm:pb-0"><span className="hidden px-[1px] h-full mr-4 bg-gray-300 sm:inline"></span>{diffDays}泊{diffDays + 1}日</dd>
+        <dd className="pb-4 border-b border-gray-300 sm:border-0 sm:pb-0"><span className="hidden pl-[1px] h-full mr-6 bg-gray-400 sm:inline"></span>{diffDays}泊{diffDays + 1}日</dd>
+        <dt className="mt-2 font-bold sm:mt-0">人数</dt>
+        <dd className="pb-4 border-b border-gray-300 sm:border-0 sm:pb-0"><span className="hidden pl-[1px] h-full mr-6 bg-gray-400 sm:inline"></span>{bookingData.guests_count}名</dd>
         <dt className="mt-2 font-bold sm:mt-0">料金</dt>
-        <dd className="pb-4 border-b border-gray-300 sm:border-0 sm:pb-0"><span className="hidden px-[1px] h-full mr-4 bg-gray-300 sm:inline"></span>{Number(bookingData.total_price).toLocaleString()} 円</dd>
+        <dd><span className="hidden pl-[1px] h-full mr-6 bg-gray-400 sm:inline"></span>{Number(bookingData.total_price).toLocaleString()} 円</dd>
       </dl>
-      <Link href={`/account`} className="block w-full text-center mt-12 p-3 border border-gray-700 bg-gray-700 text-white">マイページへ</Link>
-      <Link href={`/`} className="block w-full text-center mt-4 p-3 text-[#bf4d36] border border-[#bf4d36]">予約内容を変更 ・ キャンセル</Link>
     </>
   );
 }

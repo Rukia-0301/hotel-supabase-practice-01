@@ -53,23 +53,23 @@ export async function BookingList() {
       <li key={room.id}>
         <div className="w-full h-48 rounded-t-lg bg-gray-400"></div>
         <div className="border-x border-gray-300">
-          <h3 className="p-4 text-base font-bold">{roomType.name}</h3>
-          <div className="flex flex-col gap-2 p-4 pt-0 font-bold sm:grid sm:grid-cols-2 sm:gap-4 sm:px-6">
-            <div className="flex items-center gap-6 sm:border-r sm:flex-col sm:items-start sm:gap-2">
-              <p className="text-gray-500 sm:text-sm">チェックイン</p>
+          <h3 className="p-4 font-medium">{roomType.name}</h3>
+          <div className="flex flex-col gap-4 p-4 pt-0 sm:grid sm:grid-cols-2 sm:px-6">
+            <div className="flex flex-col gap-2 sm:border-r">
+              <p className="font-medium text-xs text-gray-500 sm:text-sm">チェックイン</p>
               <p>{formatDate(room.check_in_date)}</p>
             </div>
-            <div className="flex items-center gap-6 sm:pl-2 sm:flex-col sm:items-start sm:gap-2">
-              <p className="text-gray-500 sm:text-sm">チェックアウト</p>
+            <div className="flex flex-col gap-2 sm:pl-2">
+              <p className="font-medium text-xs text-gray-500 sm:text-sm">チェックアウト</p>
               <p>{formatDate(room.check_out_date)}</p>
             </div>
           </div>
-          <div className="flex items-center font-bold p-4 border-t border-gray-300">
+          <div className="flex items-center font-medium p-4 border-t border-gray-300">
             <p>宿泊料金合計</p>
-            <p className="ml-auto text-lg">{(room.total_price).toLocaleString()}円</p>
+            <p className="ml-auto text-base sm:text-lg">{(room.total_price).toLocaleString()}円</p>
           </div>
         </div>
-        <Link href={`/`} className="block p-3 rounded-b-lg text-center bg-gray-700 text-white sm:p-4">予約詳細へ</Link>
+        <Link href={`/account/bookingDetails/${room.id}`} className="block p-3 rounded-b-lg text-center bg-gray-700 text-white sm:p-4">予約詳細へ</Link>
       </li>
     );
   });

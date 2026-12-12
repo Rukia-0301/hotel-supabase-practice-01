@@ -10,14 +10,13 @@
 .accountOpen .accountMenu {
   opacity: 1;
   pointer-events: all;
-    transform: translateY(0);
+  transform: translateY(0);
 }
 
 .menuRotate {
-  transform: rotate(90deg);
   transition: .3s;
 }
 
 .accountOpen .menuRotate {
-  transform: rotate(-90deg) translateY(-2px);
+  transform: rotate(-180deg);
 }

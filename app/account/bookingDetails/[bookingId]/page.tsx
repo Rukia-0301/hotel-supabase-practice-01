@@ -12,7 +12,6 @@ export default function BookingDetails({ params }: BookingDetails) {
   return (
     <>
       <h1 className="pl-3 mt-4 font-bold text-lg border-l-4 border-gray-700">予約内容の詳細</h1>
-      <p className="mt-3 text-gray-500">現在のご予約内容をご確認いただけます。変更・キャンセルをご希望の場合は、下記よりお手続きください。</p>
       <Suspense fallback={<p className="mt-20 text-center">読み込み中...</p>}>
         <div className="m-4 py-4 border-b border-gray-300 sm:border-b-0 sm:mt-8">
           <BookingData params={params} />

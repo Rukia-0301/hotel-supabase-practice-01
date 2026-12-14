@@ -26,7 +26,7 @@ export async function BookingList() {
     return <p className="my-4 text-center">予約情報の取得に失敗しました</p>;
   }
   if (!bookingData || bookingData.length === 0) {
-    return <p className="my-4 text-center">現在ご予約中の客室はありません</p>
+    return <p className="my-4 text-xs text-center sm:text-sm">現在ご予約中の客室はありません</p>
   }
 
   const validBookedRoomTypeIds = bookingData.map((room) => {

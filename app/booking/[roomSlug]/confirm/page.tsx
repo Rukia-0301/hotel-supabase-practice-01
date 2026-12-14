@@ -106,11 +106,11 @@ async function BookingDetails({ params, searchParams }: BookingConfirmPage) {
           <h2 className="text-gray-500">ご宿泊期間</h2>
           <div className="flex flex-col gap-2 mt-4 sm:flex-row sm:gap-7">
             <p>チェックイン</p>
-            <p className="font-bold">{formatDate(checkIn)} {formatDate(checkIn) ? '15:00 ～' : '－'}</p>
+            <p className="font-bold">{formatDate(checkIn)}<span className="ml-4"></span>{formatDate(checkIn) ? '15:00 ～' : '－'}</p>
           </div>
           <div className="flex flex-col gap-2 mt-4 sm:flex-row sm:gap-4">
             <p>チェックアウト</p>
-            <p className="font-bold">{formatDate(checkOut)} {formatDate(checkOut) ? '11:00' : '－'}</p>
+            <p className="font-bold">{formatDate(checkOut)}<span className="ml-4"></span>{formatDate(checkOut) ? '11:00' : '－'}</p>
           </div>
         </div>
         <p className="mt-2 text-right text-base text-gray-500">{formatNumber(diffDays)}泊{formatNumber(diffDays + 1)}日</p>

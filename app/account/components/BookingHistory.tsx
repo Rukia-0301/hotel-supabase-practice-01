@@ -25,7 +25,7 @@ export async function BookingHistory() {
     return <p className="my-4 text-center">予約情報の取得に失敗しました</p>;
   }
   if (!bookingData || bookingData.length === 0) {
-    return <p className="my-4 text-center">過去のご予約はありません</p>
+    return <p className="my-4 text-xs text-center">過去のご予約はありません</p>
   }
 
   const bookedRoomTypeIds = bookingData.map((room) => {
@@ -39,7 +39,7 @@ export async function BookingHistory() {
     ;
   if (!roomTypesData || roomTypesDataError) {
     console.error('予約履歴の取得に失敗しました');
-    return <p className="my-4 text-center">客室情報の取得に失敗しました</p>;
+    return <p className="my-4 text-center sm:text-sm">客室情報の取得に失敗しました</p>;
   }
 
   const roomList = bookingData.map((room) => {
@@ -50,7 +50,7 @@ export async function BookingHistory() {
 
     return (
       <li key={room.id} className="rounded-lg border border-gray-300">
-        <Link href={`/`} className="flex flex-col gap-3 p-2 sm:flex-row">
+        <Link href={`/account/bookingDetails/${room.id}`} className="flex flex-col gap-3 p-2 sm:flex-row">
           <div className="flex-1 flex gap-3">
             <div className="flex-1 bg-gray-400"></div>
             <div className="flex-[2] p-1 sm:flex-[3]">

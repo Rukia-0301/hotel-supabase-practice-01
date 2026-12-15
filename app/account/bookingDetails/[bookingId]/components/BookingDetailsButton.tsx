@@ -42,6 +42,8 @@ export function BookingDetailsButton({ params }: BookingDetailsButton) {
 
   }, []);
 
+  const handleCancelBooking = () => {};
+
   return (
     <>
       {today < checkInDate ?

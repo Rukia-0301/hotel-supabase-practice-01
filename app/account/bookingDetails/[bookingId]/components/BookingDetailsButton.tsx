@@ -1,48 +1,32 @@
-'use client';
 
-import { createClient } from "@/lib/supabase/client";
-import { useState, useEffect } from "react";
+import { createClient } from "@/lib/supabase/server";
 
 type BookingDetailsButton = {
   params: Promise<{ bookingId: string }>
 };
 
-export function BookingDetailsButton({ params }: BookingDetailsButton) {
-  const [today, setToday] = useState('');
-  const [checkInDate, setCheckInDate] = useState('');
+export async function BookingDetailsButton({ params }: BookingDetailsButton) {
+  const { bookingId } = await params;
+  const supabase = await createClient();
 
-  useEffect(() => {
-    const getBookingData = async () => {
-      try {
-        setToday(new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' }));
-        const { bookingId } = await params;
-        const supabase = createClient();
+  const { data: bookingData, error: bookingDataError } = await supabase
+    .from('01__bookings')
+    .select('*')
+    .eq('status', 'confirmed')
+    .eq('id', bookingId)
+    .single()
+    ;
+  if (!bookingData) {
+    throw new Error('予約情報の取得に失敗しました');
+  }
+  if (bookingDataError) {
+    throw bookingDataError;
+  }
 
-        const { data: bookingData, error: bookingDataError } = await supabase
-          .from('01__bookings')
-          .select('*')
-          .eq('status', 'confirmed')
-          .eq('id', bookingId)
-          .single()
-          ;
-        if (!bookingData) {
-          throw new Error('予約情報の取得に失敗しました');
-        }
-        if (bookingDataError) {
-          throw bookingDataError;
-        }
-        setCheckInDate(bookingData.check_in_date);
-      } catch (error) {
-        console.error(error);
-        return;
-      }
-    };
+  const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
+  const checkInDate = bookingData.check_in_date;
 
-    getBookingData();
-
-  }, []);
-
-  const handleCancelBooking = () => {};
+  const handleCancelBooking = () => { };
 
   return (
     <>

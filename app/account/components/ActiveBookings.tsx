@@ -1,50 +1,21 @@
 import { formatDate } from "@/app/components/formatDate";
 import { createClient } from "@/lib/supabase/server";
+import { type Booking } from "@/types/booking";
+import { type RoomType } from "@/types/roomType";
 import Link from "next/link";
 
-export async function BookingList() {
-  const supabase = await createClient();
-  const { data: userData, error: userDataError } = await supabase.auth.getClaims();
-  if (!userData || userDataError) {
-    console.error('予約情報の取得に失敗しました');
-    return <p className="my-4 text-center">予約情報の取得に失敗しました</p>;
-  }
+type ActiveBookings = {
+  bookings: Booking[];
+  roomTypes: RoomType[]
+};
 
-  const userId = userData.claims.sub;
-  const todayString = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
-
-  const { data: bookingData, error: bookingDataError } = await supabase
-    .from('01__bookings')
-    .select('*')
-    .eq('user_id', userId)
-    .eq('status', 'confirmed')
-    .gt('check_out_date', todayString)
-    .order('check_in_date')
-    ;
-  if (bookingDataError) {
-    console.error('予約情報の取得に失敗しました')
-    return <p className="my-4 text-center">予約情報の取得に失敗しました</p>;
-  }
-  if (!bookingData || bookingData.length === 0) {
+export function ActiveBookings({bookings, roomTypes}: ActiveBookings) {
+  if (bookings.length === 0) {
     return <p className="my-4 text-xs text-center sm:text-sm">現在ご予約中の客室はありません</p>
   }
 
-  const validBookedRoomTypeIds = bookingData.map((room) => {
-    return room.room_type_id;
-  });
-
-  const { data: roomTypesData, error: roomTypesDataError } = await supabase
-    .from('01__room_types')
-    .select('*')
-    .in('id', validBookedRoomTypeIds)
-    ;
-  if (!roomTypesData || roomTypesDataError) {
-    console.error('客室情報の取得に失敗しました');
-    return <p className="my-4 text-center">客室情報の取得に失敗しました</p>;
-  }
-
-  const roomList = bookingData.map((room) => {
-    const roomType = roomTypesData.find((roomType) => {
+  const roomList = bookings.map((room) => {
+    const roomType = roomTypes.find((roomType) => {
       return roomType.id === room.room_type_id;
     });
     if (!roomType) return null;

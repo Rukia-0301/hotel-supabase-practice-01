@@ -70,7 +70,7 @@ export async function BookingData({params}: BookingData) {
       <dl className="grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-[max-content_1fr] sm:gap-y-4 sm:gap-x-8">
         <dt className="font-bold">予約状況</dt>
         <dd className="pb-4 border-b border-gray-300 sm:border-0 sm:pb-0"><span className="hidden pl-[1px] h-full mr-6 bg-gray-400 sm:inline"></span>
-          {bookingData.guests_count}
+          {bookingData.status}
         </dd>
         <dt className="mt-2 font-bold sm:mt-0">客室名</dt>
         <dd className="pb-4 border-b border-gray-300 sm:border-0 sm:pb-0"><span className="hidden pl-[1px] h-full mr-6 bg-gray-400 sm:inline"></span>

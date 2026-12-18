@@ -16,6 +16,21 @@ body {
   display: none;
 }
 
+@keyframes indicator-shrink {
+  0% {
+    transform: scaleX(100%);
+  }
+  20% {
+    transform: scaleX(70%);
+  }
+  40% {
+    transform: scaleX(50%);
+  }
+  100% {
+    transform: scaleX(100%);
+  }
+}
+
 @media (min-width: 640px) {
   body {
     font-size: medium;

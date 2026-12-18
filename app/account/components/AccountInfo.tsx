@@ -30,7 +30,7 @@ export async function AccountInfo() {
         </div>
         <div className="pt-4 sm:flex sm:items-center sm:gap-4">
           <p className="text-xs text-gray-500 sm:text-sm">メールアドレス</p>
-          <p className="mt-1">{userProfileData.email}</p>
+          <p className="mt-1 overflow-auto scrollbar-hidden">{userProfileData.email}</p>
         </div>
       </div>
       <Link href={`/`} className="mt-4 block p-3 rounded-lg text-center bg-gray-700 text-white sm:p-4">アカウント情報を変更</Link>

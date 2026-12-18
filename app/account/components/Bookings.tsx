@@ -47,11 +47,13 @@ export async function Bookings() {
   });
 
   return (
-    <BookingTabs
-      activeBookings={activeBookings}
-      completedBookings={completedBookings}
-      canceledBookings={canceledBookings}
-      roomTypes={roomTypesData}
-    />
+    <div className="mt-4">
+      <BookingTabs
+        activeBookings={activeBookings}
+        completedBookings={completedBookings}
+        canceledBookings={canceledBookings}
+        roomTypes={roomTypesData}
+      />
+    </div>
   );
 }

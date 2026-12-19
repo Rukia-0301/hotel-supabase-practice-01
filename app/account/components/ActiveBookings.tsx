@@ -1,5 +1,7 @@
+'use client';
+
 import { formatDate } from "@/app/components/formatDate";
-import { createClient } from "@/lib/supabase/server";
+import { useState } from "react";
 import { type Booking } from "@/types/booking";
 import { type RoomType } from "@/types/roomType";
 import Link from "next/link";
@@ -45,9 +47,16 @@ export function ActiveBookings({bookings, roomTypes}: ActiveBookings) {
     );
   });
 
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
-    <ul className="flex flex-col gap-4">
-      {roomList}
-    </ul>
+    <>
+      <ul className={`flex flex-col gap-4 ${!isOpen && `[&>li:nth-child(n+3)]:hidden`}`}>
+        {roomList}
+      </ul>
+      <button onClick={() => {setIsOpen((prev) => !prev)}} className="w-full text-center">
+          {isOpen ? <p>閉じる</p> : 'すべて表示'}
+      </button>
+    </>
   );
 }

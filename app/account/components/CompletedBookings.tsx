@@ -1,7 +1,11 @@
+'use client';
+
 import { formatDate } from "@/app/components/formatDate";
 import { type Booking } from "@/types/booking";
 import { type RoomType } from "@/types/roomType";
 import Link from "next/link";
+import { useState } from "react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 
 type CompletedBookings = {
   bookings: Booking[];
@@ -10,7 +14,7 @@ type CompletedBookings = {
 
 export function CompletedBookings({bookings, roomTypes}: CompletedBookings) {
   if (bookings.length === 0) {
-    return <p className="my-4 text-xs text-center">過去のご予約はありません</p>
+    return <p className="mt-4 w-full h-60 flex justify-center items-center text-xs text-gray-500 sm:text-sm">過去のご予約はありません</p>
   }
 
   const roomList = bookings.map((room) => {
@@ -38,9 +42,21 @@ export function CompletedBookings({bookings, roomTypes}: CompletedBookings) {
     )
   });
 
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
-    <ul className="flex flex-col gap-3">
-      {roomList}
-    </ul>
+    <>
+      <ul className={`flex flex-col gap-3 ${!isOpen && '[&>li:nth-child(n+5)]:hidden' }`}>
+        {roomList}
+      </ul>
+      {roomList.length > 5 &&
+        <button onClick={() => { setIsOpen((prev) => !prev) }} className="mt-4 w-full p-3 text-stone-500 bg-gray-100">
+          {isOpen ?
+            <p className="flex font-medium justify-center">閉じる<ChevronUp /></p> :
+            <p className="flex font-medium justify-center">すべて表示<ChevronDown /></p>
+          }
+        </button>
+      }
+    </>
   );
 }

@@ -1,19 +1,20 @@
 'use client';
 
 import { formatDate } from "@/app/components/formatDate";
-import { useState } from "react";
 import { type Booking } from "@/types/booking";
 import { type RoomType } from "@/types/roomType";
 import Link from "next/link";
+import { useState } from "react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 
 type ActiveBookings = {
   bookings: Booking[];
   roomTypes: RoomType[]
 };
 
-export function ActiveBookings({bookings, roomTypes}: ActiveBookings) {
+export function ActiveBookings({ bookings, roomTypes }: ActiveBookings) {
   if (bookings.length === 0) {
-    return <p className="my-4 text-xs text-center sm:text-sm">現在ご予約中の客室はありません</p>
+    return <p className="mt-4 w-full h-60 flex justify-center items-center text-xs text-gray-500 sm:text-sm">現在ご予約中の客室はありません</p>
   }
 
   const roomList = bookings.map((room) => {
@@ -51,12 +52,17 @@ export function ActiveBookings({bookings, roomTypes}: ActiveBookings) {
 
   return (
     <>
-      <ul className={`flex flex-col gap-4 ${!isOpen && `[&>li:nth-child(n+3)]:hidden`}`}>
+      <ul className={`flex flex-col gap-4 ${!isOpen && `[&>li:nth-child(n+2)]:hidden`}`}>
         {roomList}
       </ul>
-      <button onClick={() => {setIsOpen((prev) => !prev)}} className="w-full text-center">
-          {isOpen ? <p>閉じる</p> : 'すべて表示'}
-      </button>
+      {roomList.length > 1 &&
+        <button onClick={() => { setIsOpen((prev) => !prev) }} className="mt-4 w-full p-3 text-stone-500 bg-gray-100">
+          {isOpen ?
+            <p className="flex font-medium justify-center">閉じる<ChevronUp /></p> :
+            <p className="flex font-medium justify-center">すべて表示<ChevronDown /></p>
+          }
+        </button>
+      }
     </>
   );
 }

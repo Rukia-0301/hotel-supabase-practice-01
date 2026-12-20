@@ -47,7 +47,7 @@ export async function Bookings() {
   });
 
   return (
-    <div className="mt-4">
+    <div className="mt-2 sm:mt-4">
       <BookingTabs
         activeBookings={activeBookings}
         completedBookings={completedBookings}

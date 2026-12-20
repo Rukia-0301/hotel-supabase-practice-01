@@ -57,16 +57,16 @@ export function BookingTabs({ activeBookings, completedBookings, canceledBooking
       <div className="relative mt-2 mb-4 flex text-[10px] overflow-scroll scrollbar-hidden sm:text-xs">
         <button
           ref={(element) => { tabsRef.current.active = element }}
-          onClick={() => {handleTabClick('active');}}
-          className={`grow flex-shrink-0 px-3 py-4 outline-gray-700 ${activeTab === 'active' && 'font-medium'}`}>現在のご予約</button>
+          onClick={() => { handleTabClick('active'); }}
+          className={`grow flex-shrink-0 px-3 py-4 outline-gray-700 ${activeTab === 'active' && 'font-medium'} sm:py-5`}>現在のご予約</button>
         <button
           ref={(element) => { tabsRef.current.completed = element }}
-          onClick={() => {handleTabClick('completed');}}
-          className={`grow flex-shrink-0 px-3 py-4 outline-gray-700 ${activeTab === 'completed' && 'font-medium'}`}>過去のご予約</button>
+          onClick={() => { handleTabClick('completed'); }}
+          className={`grow flex-shrink-0 px-3 py-4 outline-gray-700 ${activeTab === 'completed' && 'font-medium'} sm:py-5`}>過去のご予約</button>
         <button
           ref={(element) => { tabsRef.current.canceled = element }}
-          onClick={() => {handleTabClick('canceled');}}
-          className={`grow flex-shrink-0 px-3 py-4 outline-gray-700 ${activeTab === 'canceled' && 'font-medium text-red-500'}`}>キャンセル済み</button>
+          onClick={() => { handleTabClick('canceled'); }}
+          className={`grow flex-shrink-0 px-3 py-4 outline-gray-700 ${activeTab === 'canceled' && 'font-medium text-red-500'} sm:py-5`}>キャンセル済み</button>
         <span
           style={indicator}
           onAnimationEnd={() => { setIsAnimate(false) }}
@@ -76,9 +76,9 @@ export function BookingTabs({ activeBookings, completedBookings, canceledBooking
         ></span>
       </div>
       <div className="px-3">
-        <ActiveBookings bookings={activeBookings} roomTypes={roomTypes} />
-        <CompletedBookings bookings={completedBookings} roomTypes={roomTypes} />
-        <CanceledBookings bookings={canceledBookings} roomTypes={roomTypes} />
+        { activeTab === 'active' && <ActiveBookings bookings={activeBookings} roomTypes={roomTypes} />}
+        { activeTab === 'completed' && <CompletedBookings bookings={completedBookings} roomTypes={roomTypes} />}
+        { activeTab === 'canceled' && <CanceledBookings bookings={canceledBookings} roomTypes={roomTypes} />}
       </div>
     </>
   );

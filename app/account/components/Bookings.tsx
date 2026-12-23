@@ -1,6 +1,4 @@
 import { createClient } from "@/lib/supabase/server";
-import { type Booking } from "@/types/booking";
-import { type RoomType } from "@/types/roomType";
 import { BookingTabs } from "./BookingTabs";
 
 export async function Bookings() {

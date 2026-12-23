@@ -56,10 +56,10 @@ export function ActiveBookings({ bookings, roomTypes }: ActiveBookings) {
         {roomList}
       </ul>
       {roomList.length > 1 &&
-        <button onClick={() => { setIsOpen((prev) => !prev) }} className="mt-4 w-full p-3 text-stone-500 bg-gray-100">
+        <button onClick={() => { setIsOpen((prev) => !prev) }} className="mt-4 w-full text-stone-500 bg-gray-100 font-medium">
           {isOpen ?
-            <p className="flex font-medium justify-center">閉じる<ChevronUp /></p> :
-            <p className="flex font-medium justify-center">すべて表示<ChevronDown /></p>
+            <p onClick={() => { window.scrollTo({ top: 0, behavior: "smooth" }) }} className="p-3 flex justify-center">閉じる<ChevronUp /></p> :
+            <p className="p-3 flex justify-center">すべて表示<ChevronDown /></p>
           }
         </button>
       }

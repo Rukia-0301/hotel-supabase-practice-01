@@ -75,7 +75,7 @@ export default function RoomPage({ room, checkIn = '', checkOut = '', guests = '
       <div className="p-4 mb-4 border-b border-gray-300">
         <p>{room.description}</p>
         <div className="flex items-center mt-4">
-          <p>人数 1～{room.capacity}名</p>
+          <p>人数 1{room.capacity > 1 && `～${room.capacity}`}名</p>
           <p className="text-lg font-bold ml-auto">1名 {Number(room.price_per_night).toLocaleString()}円～</p>
         </div>
       </div>

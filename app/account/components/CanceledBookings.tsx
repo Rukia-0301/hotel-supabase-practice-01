@@ -50,10 +50,10 @@ export function CanceledBookings({ bookings, roomTypes }: CanceledBookings) {
         {roomList}
       </ul>
       {roomList.length > 5 &&
-        <button onClick={() => { setIsOpen((prev) => !prev) }} className="mt-4 w-full p-3 text-stone-500 bg-gray-100">
+        <button onClick={() => { setIsOpen((prev) => !prev) }} className="mt-4 w-full font-medium text-stone-500 bg-gray-100">
           {isOpen ?
-            <p className="flex font-medium justify-center">閉じる<ChevronUp /></p> :
-            <p className="flex font-medium justify-center">すべて表示<ChevronDown /></p>
+            <p className="flex justify-center p-3 font-medium">閉じる<ChevronUp /></p> :
+            <p onClick={() => { window.scrollTo({ top: 0, behavior: "smooth" }) }} className="flex justify-center p-3">すべて表示<ChevronDown /></p>
           }
         </button>
       }

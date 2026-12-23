@@ -54,7 +54,7 @@ export function BookingTabs({ activeBookings, completedBookings, canceledBooking
 
   return (
     <>
-      <div className="relative mt-2 mb-4 flex text-[10px] overflow-scroll scrollbar-hidden sm:text-xs">
+      <div className="relative mt-2 mb-4 flex text-xs overflow-scroll scrollbar-hidden sm:text-xs">
         <button
           ref={(element) => { tabsRef.current.active = element }}
           onClick={() => { handleTabClick('active'); }}

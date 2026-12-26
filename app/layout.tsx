@@ -20,12 +20,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ja" className="overflow-y-scroll">
-      <body className={`${notoSansJP.variable} tracking-wide min-h-screen flex flex-col`}>
+      <body className={`${notoSansJP.variable} tracking-wide min-h-screen flex flex-col bg-[#F6F3EF]`}>
         <Header />
         <main className="flex-1 flex-col main max-w-xl w-11/12 mx-auto mt-14 mb-10 flex sm:mt-16">
           {children}
         </main>
-        <footer className="bg-[#223670] py-2">
+        <footer className="bg-[#40372F] py-2">
           <small className="block text-white text-center text-xs">&copy; HoTel MagicaL 2026</small>
         </footer>
       </body>

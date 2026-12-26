@@ -73,12 +73,12 @@ export default function LoginPage() {
     <>
       <div className="flex-1 flex flex-col justify-center items-stretch">
         <h1 className="font-bold text-lg sm:text-xl">ログイン</h1>
-        <p className="mt-1 text-xs text-gray-500 sm:text-base">ご登録済みのメールアドレスとパスワードが必要です</p>
+        <p className="mt-1 text-xs text-stone-500 sm:text-base">ご登録済みのメールアドレスとパスワードが必要です</p>
 
         <form onSubmit={handleLogin} noValidate className="mt-6">
           <label className="flex flex-col w-full">
             <span className="flex font-medium">メールアドレス</span>
-            <input type="email" name="email" required placeholder="example@email.com" className="w-full py-2 px-3 rounded-md text-base border border-gray-300" />
+            <input type="email" name="email" required placeholder="example@email.com" className="w-full py-2 px-3 rounded-md text-base border border-stone-300" />
           </label>
           <div className="mt-4 flex flex-col w-full">
             <label htmlFor="password" className="font-medium">
@@ -91,7 +91,7 @@ export default function LoginPage() {
                 name="password"
                 placeholder="パスワードを入力"
                 required
-                className="w-full py-2 pl-3 pr-10 rounded-md text-base border border-gray-300"
+                className="w-full py-2 pl-3 pr-10 rounded-md text-base border border-stone-300"
               />
               <button
                 type="button"
@@ -100,14 +100,14 @@ export default function LoginPage() {
                 className="absolute top-1/2 -translate-y-1/2 right-2"
               >
                 {showPassword
-                  ? <Eye className="text-gray-500" />
-                  : <EyeOff className="text-gray-500" />}
+                  ? <Eye className="text-stone-500" />
+                  : <EyeOff className="text-stone-500" />}
               </button>
             </div>
           </div>
         <div className="mt-8">
           {errorMessage && <p className="mb-1 text-red-600">{errorMessage}</p>}
-          <button type="submit" disabled={isLoading} className="w-full p-3 bg-gray-700 text-white sm:p-4 disabled:bg-gray-400">
+          <button type="submit" disabled={isLoading} className="w-full p-3 bg-stone-700 text-white sm:p-4 disabled:bg-stone-400">
             {!isLoading ? 'ログイン' : '読み込み中...'}
           </button>
         </div>

@@ -70,8 +70,8 @@ export function BookingTabs({ activeBookings, completedBookings, canceledBooking
         <span
           style={indicator}
           onAnimationEnd={() => { setIsAnimate(false) }}
-          className={`absolute bottom-0 ${isAnimate && `transition-all animate-[indicator-shrink_250ms_ease-in-out]`} border-b-2 border-gray-700
-            ${activeTab === 'canceled' && 'border-red-500'}
+          className={`absolute bottom-0 border-b-2 ${isAnimate && `transition-all animate-[indicator-shrink_250ms_ease-in-out]`}
+            ${activeTab === 'canceled' ? 'border-red-500' : 'border-stone-700'}
           `}
         ></span>
       </div>

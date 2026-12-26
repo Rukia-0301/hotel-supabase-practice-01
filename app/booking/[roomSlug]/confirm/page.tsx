@@ -22,8 +22,8 @@ export default function BookingConfirmPage({ params, searchParams }: BookingConf
 
   return (
     <>
-      <h1 className="pl-3 mt-4 font-bold text-lg border-l-4 border-gray-700">予約内容の確認</h1>
-      <p className="my-3 text-gray-500">以下の内容で予約を行います。内容をよくご確認の上、確定ボタンを押してください。</p>
+      <h1 className="pl-3 mt-4 font-bold text-lg border-l-4 border-stone-700">予約内容の確認</h1>
+      <p className="my-3 text-stone-500">以下の内容で予約を行います。内容をよくご確認の上、確定ボタンを押してください。</p>
       <Suspense fallback={<p className="text-center mt-32">予約内容を確認中...</p>}>
         <BookingDetails
           params={params}
@@ -79,7 +79,7 @@ async function BookingDetails({ params, searchParams }: BookingConfirmPage) {
   const authButton =
     <>
       <Link href={`/login?next=${encodeURIComponent(`/booking/${roomSlug}/confirm?${bookingParams}`)}`} className="block w-full text-center mt-4 py-3 font-bold border border-[#bf4d36] bg-white text-[#bf4d36]">新規登録 ・ ログイン</Link>
-      <p className="text-center text-sm mt-2 text-gray-500">※予約を確定するにはログインする必要があります。</p>
+      <p className="text-center text-sm mt-2 text-stone-500">※予約を確定するにはログインする必要があります。</p>
     </>
     ;
   const invalidDateMessage =
@@ -97,13 +97,13 @@ async function BookingDetails({ params, searchParams }: BookingConfirmPage) {
 
   return (
     <>
-      <div className="mt-4 border border-gray-300 p-4 rounded-lg">
-        <div className="w-full h-64 bg-gray-400"></div>
-        <h2 className="mt-3 mb-2 text-gray-500">客室名</h2>
+      <div className="mt-4 border border-stone-300 p-4 rounded-lg">
+        <div className="w-full h-64 bg-stone-400"></div>
+        <h2 className="mt-3 mb-2 text-stone-500">客室名</h2>
         <p className="font-bold">{room.name}</p>
-        {/* <p className="scrollbar-hidden h-16 text-gray-500 overflow-auto">{room.description}</p> */}
-        <div className="mt-4 pt-3 border-t border-gray-300">
-          <h2 className="text-gray-500">ご宿泊期間</h2>
+        {/* <p className="scrollbar-hidden h-16 text-stone-500 overflow-auto">{room.description}</p> */}
+        <div className="mt-4 pt-3 border-t border-stone-300">
+          <h2 className="text-stone-500">ご宿泊期間</h2>
           <div className="flex flex-col gap-2 mt-4 sm:flex-row sm:gap-7">
             <p>チェックイン</p>
             <p className="font-bold">{formatDate(checkIn)}<span className="ml-4"></span>{formatDate(checkIn) ? '15:00 ～' : '－'}</p>
@@ -113,8 +113,8 @@ async function BookingDetails({ params, searchParams }: BookingConfirmPage) {
             <p className="font-bold">{formatDate(checkOut)}<span className="ml-4"></span>{formatDate(checkOut) ? '11:00' : '－'}</p>
           </div>
         </div>
-        <p className="mt-2 text-right text-base text-gray-500">{formatNumber(diffDays)}泊{formatNumber(diffDays + 1)}日</p>
-        <div className="mt-4 pt-3 border-t border-gray-300">
+        <p className="mt-2 text-right text-base text-stone-500">{formatNumber(diffDays)}泊{formatNumber(diffDays + 1)}日</p>
+        <div className="mt-4 pt-3 border-t border-stone-300">
           <h2 className="font-bold mb-1">宿泊料金合計</h2>
           <p className="text-right">{formatNumber(diffDays)}泊 1室</p>
           <p className="text-right">大人 &yen;{Number(room.price_per_night).toLocaleString()} &times; {guests}名様</p>

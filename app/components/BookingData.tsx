@@ -22,7 +22,7 @@ export async function BookingData({params}: BookingData) {
     return (
       <>
         <p className="text-center mt-10">予約情報を表示するにはログインが必要です。</p>
-        <Link href={`/`} className="block w-full text-center mt-12 p-3 font-bold border border-gray-700 bg-gray-700 text-white">ログイン</Link>
+        <Link href={`/`} className="block w-full text-center mt-12 p-3 font-bold border border-gray-700 bg-stone-700 text-white">ログイン</Link>
       </>
     );
   }
@@ -40,7 +40,7 @@ export async function BookingData({params}: BookingData) {
     return (
       <>
         <p className="text-center mt-10">予約情報の取得に失敗しました。</p>
-        <Link href={`/account`} className="block w-full text-center mt-12 p-3 font-bold border border-gray-700 bg-gray-700 text-white">マイページへ</Link>
+        <Link href={`/account`} className="block w-full text-center mt-12 p-3 font-bold border border-gray-700 bg-stone-700 text-white">マイページへ</Link>
       </>
     );
   }
@@ -58,7 +58,7 @@ export async function BookingData({params}: BookingData) {
     return (
       <>
         <p className="text-center mt-10">予約情報の取得に失敗しました。</p>
-        <Link href={`/account`} className="block w-full text-center mt-12 p-3 font-bold border border-gray-700 bg-gray-700 text-white">マイページへ</Link>
+        <Link href={`/account`} className="block w-full text-center mt-12 p-3 font-bold border border-gray-700 bg-stone-700 text-white">マイページへ</Link>
       </>
     );
   }
@@ -74,31 +74,31 @@ export async function BookingData({params}: BookingData) {
     <>
       <dl className="grid grid-cols-1 gap-x-4 gap-y-2 items-center sm:grid-cols-[max-content_1fr] sm:gap-x-8 sm:gap-y-3">
         <dt className="font-bold">予約状況</dt>
-        <dd className="flex pb-4 border-b border-gray-300 sm:border-0 sm:pb-0"><span className="hidden pl-[1px] mr-8 bg-gray-400 sm:inline-flex"></span>
+        <dd className="flex pb-4 border-b border-stone-300 sm:border-0 sm:pb-0"><span className="hidden pl-[1px] mr-8 bg-stone-400 sm:inline-flex"></span>
           {bookingStatus}
         </dd>
         <dt className="mt-2 font-bold sm:mt-0">客室名</dt>
-        <dd className="flex pb-4 border-b border-gray-300 sm:border-0 sm:pb-0"><span className="hidden pl-[1px] mr-8 bg-gray-400 sm:inline-flex"></span>
+        <dd className="flex pb-4 border-b border-stone-300 sm:border-0 sm:pb-0"><span className="hidden pl-[1px] mr-8 bg-stone-400 sm:inline-flex"></span>
           <span className="py-2">{roomTypeData.name}</span>
         </dd>
         <dt className="mt-2 font-bold sm:mt-0">チェックイン</dt>
-        <dd className="flex pb-4 border-b border-gray-300 sm:border-0 sm:pb-0"><span className="hidden pl-[1px] mr-8 bg-gray-400 sm:inline-flex"></span>
+        <dd className="flex pb-4 border-b border-stone-300 sm:border-0 sm:pb-0"><span className="hidden pl-[1px] mr-8 bg-stone-400 sm:inline-flex"></span>
           <span className="py-2">{formatDate(bookingData.check_in_date)}<span className="mr-4"></span>15:00 ～</span>
         </dd>
         <dt className="mt-2 font-bold sm:mt-0">チェックアウト</dt>
-        <dd className="flex pb-4 border-b border-gray-300 sm:border-0 sm:pb-0"><span className="hidden pl-[1px] mr-8 bg-gray-400 sm:inline-flex"></span>
+        <dd className="flex pb-4 border-b border-stone-300 sm:border-0 sm:pb-0"><span className="hidden pl-[1px] mr-8 bg-stone-400 sm:inline-flex"></span>
           <span className="py-2">{formatDate(bookingData.check_out_date)}<span className="mr-4"></span>～ 11:00</span>
         </dd>
         <dt className="mt-2 font-bold sm:mt-0">宿泊日数</dt>
-        <dd className="flex pb-4 border-b border-gray-300 sm:border-0 sm:pb-0"><span className="hidden pl-[1px] mr-8 bg-gray-400 sm:inline-flex"></span>
+        <dd className="flex pb-4 border-b border-stone-300 sm:border-0 sm:pb-0"><span className="hidden pl-[1px] mr-8 bg-stone-400 sm:inline-flex"></span>
           <span className="py-2">{diffDays}泊{diffDays + 1}日</span>
         </dd>
         <dt className="mt-2 font-bold sm:mt-0">人数</dt>
-        <dd className="flex pb-4 border-b border-gray-300 sm:border-0 sm:pb-0"><span className="hidden pl-[1px] mr-8 bg-gray-400 sm:inline-flex"></span>
+        <dd className="flex pb-4 border-b border-stone-300 sm:border-0 sm:pb-0"><span className="hidden pl-[1px] mr-8 bg-stone-400 sm:inline-flex"></span>
           <span className="py-2">{bookingData.guests_count}名</span>
         </dd>
         <dt className="mt-2 font-bold sm:mt-0">料金</dt>
-        <dd className="flex"><span className="hidden pl-[1px] mr-8 bg-gray-400 sm:inline-flex"></span>
+        <dd className="flex"><span className="hidden pl-[1px] mr-8 bg-stone-400 sm:inline-flex"></span>
           <span className="py-2">{Number(bookingData.total_price).toLocaleString()} 円</span>
         </dd>
       </dl>

@@ -23,17 +23,17 @@ export async function AccountInfo() {
 
   return (
     <>
-      <div className="p-4 rounded-lg border border-gray-300">
-        <div className="pb-4 border-b border-gray-300 sm:flex sm:items-center sm:gap-4">
-          <p className="text-xs text-gray-500 sm:text-sm">お名前</p>
+      <div className="p-4 rounded-lg border border-stone-300">
+        <div className="pb-4 border-b border-stone-300 sm:flex sm:items-center sm:gap-4">
+          <p className="text-xs text-stone-500 sm:text-sm">お名前</p>
           <p className="mt-1">{userProfileData.last_name} {userProfileData.first_name}</p>
         </div>
         <div className="pt-4 sm:flex sm:items-center sm:gap-4">
-          <p className="text-xs text-gray-500 sm:text-sm">メールアドレス</p>
+          <p className="text-xs text-stone-500 sm:text-sm">メールアドレス</p>
           <p className="mt-1 overflow-auto scrollbar-hidden">{userProfileData.email}</p>
         </div>
       </div>
-      <Link href={`/`} className="mt-4 block p-3 rounded-lg text-center bg-gray-700 text-white sm:p-4">アカウント情報を変更</Link>
+      <Link href={`/`} className="mt-4 block p-3 rounded-lg text-center bg-stone-700 text-white sm:p-4">アカウント情報を変更</Link>
     </>
   );
 }

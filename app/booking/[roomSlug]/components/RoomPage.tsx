@@ -62,7 +62,6 @@ export default function RoomPage({ room, checkIn = '', checkOut = '', guests = '
 
   const diffDays = (Date.parse(checkOut) - Date.parse(checkIn)) / 86400000;
   const totalAmount = room.price_per_night * diffDays * Number(guestsString);
-  console.log(totalAmount);
 
   const formatNumber = (value: number) => {
     return isNumber(value) ? value.toLocaleString() : '－';
@@ -70,13 +69,14 @@ export default function RoomPage({ room, checkIn = '', checkOut = '', guests = '
 
   return (
     <>
-      <h1 className="pl-3 my-4 font-bold text-lg border-l-4 border-gray-700">{room.name}</h1>
-      <div className="bg-gray-400 w-full h-64"></div>
-      <div className="p-4 mb-4 border-b border-gray-300">
+      <h1 className="pl-3 my-4 font-bold text-lg border-l-4 border-stone-700">{room.name}</h1>
+      <div className="bg-stone-400 w-full h-64"></div>
+      <div className="p-4 mb-4 border-b border-stone-300">
         <p>{room.description}</p>
-        <div className="flex items-center mt-4">
-          <p>人数 1{room.capacity > 1 && `～${room.capacity}`}名</p>
-          <p className="text-lg font-bold ml-auto">1名 {Number(room.price_per_night).toLocaleString()}円～</p>
+        <div className="flex items-end mt-8">
+          <p className="text-stone-500">定員 1{room.capacity > 1 && `～${room.capacity}`}名</p>
+          <span className="ml-auto mr-2 text-sm text-stone-500">1名あたり /</span>
+          <p className="text-xl font-medium">{Number(room.price_per_night).toLocaleString()}円 ～</p>
         </div>
       </div>
       <div className="px-4">
@@ -88,14 +88,14 @@ export default function RoomPage({ room, checkIn = '', checkOut = '', guests = '
           initialGuests={guestsString}
         />
         <label className="flex flex-col items-start">
-          <p className="mb-1 inline-block font-bold">人数</p>
-          <select name="guests" onChange={(e) => { setGuestsString(e.currentTarget.value.toString()) }} value={guestsString} className="p-2 w-32 border border-gray-400 bg-white cursor-pointer">
+          <p className="mb-1 inline-block font-medium">人数</p>
+          <select name="guests" onChange={(e) => { setGuestsString(e.currentTarget.value.toString()) }} value={guestsString} className="p-2 w-32 border border-stone-400 bg-white cursor-pointer">
             {createGuestOptions()}
           </select>
         </label>
       </div>
       <div className="text-right mt-14 mx-4 mb-4">
-        <p className="text-gray-500 mb-2">
+        <p className="text-stone-500 mb-2">
           {formatNumber(Number(room.price_per_night) * Number(guestsString))}円 &times; {formatNumber(diffDays)}泊 {formatNumber(diffDays + 1)}日
         </p>
         <p className="font-bold text-xl">合計： {formatNumber(totalAmount)}円</p>

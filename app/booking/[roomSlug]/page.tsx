@@ -56,7 +56,7 @@ async function RoomData({ params, searchParams }: BookingParams) {
         checkOut={checkOut}
         guests={Number(guests)}
       />
-      <Link href={`/?checkIn=${checkIn}&checkOut${checkOut}&guests=${guests}`} className="flex justify-center items-center mt-6 py-2 border border-gray-700">
+      <Link href={`/?checkIn=${checkIn}&checkOut${checkOut}&guests=${guests}`} className="flex justify-center items-center mt-6 py-2 border border-stone-700 bg-white">
         <span className="text-xl mr-4">&lt;</span>
         <p>客室一覧に戻る</p>
       </Link>

@@ -13,7 +13,7 @@ export function Header() {
 
   return (
     <header className="fixed z-10 flex items-center w-full backdrop-blur-md bg-white/50 pl-4 pr-2 shadow-sm shadow-gray-700/50">
-      <Link href='/' className="text-gray-700 font-bold text-lg/[48px] sm:text-xl/[55px]">HOTEL MagicaL</Link>
+      <Link href='/' className="text-stone-700 font-bold text-lg/[48px] sm:text-xl/[55px]">HOTEL MagicaL</Link>
       <div className={`ml-auto relative select-none ${isAccountMenuOpen ? `${styles.accountOpen}` : ''}`}>
         <button type="button" onClick={() => setIsAccountMenuOpen((prev) => !prev)} aria-label="アカウントメニュー" className="flex items-center gap-[2px] p-1">
           <UserRound />
@@ -149,11 +149,11 @@ function AccountMenus({onClose}: AccountMenusProps) {
         }
       </div>
       {userId ?
-        <Link href={`/account`} onClick={onClose} className="flex items-center gap-2 font-medium text-left p-3 border-b border-stone-300 hover:bg-stone-200">
+        <Link href={`/account`} onClick={onClose} className="flex items-center gap-2 font-medium text-left p-3 border-b border-gray-300 hover:bg-stone-200">
           <House />
           マイページ
         </Link> :
-        <button onClick={handleLoginClick} className="flex items-center gap-2 font-medium text-left p-3 border-b border-stone-300 hover:bg-stone-200">
+        <button onClick={handleLoginClick} className="flex items-center gap-2 font-medium text-left p-3 border-b border-gray-300 hover:bg-stone-200">
           <LogIn />
           ログイン
         </button>
@@ -170,29 +170,29 @@ function AccountMenus({onClose}: AccountMenusProps) {
       }
 
       {isLogoutModalOpen && createPortal(
-        <div onClick={handleBackdropClick} className="fixed z-50 inset-0 flex items-center justify-center bg-gray-950/40 cursor-pointer">
+        <div onClick={handleBackdropClick} className="fixed z-50 inset-0 flex items-center justify-center bg-stone-950/40 cursor-pointer">
           <div className="flex flex-col rounded-md mx-4 max-w-md overflow-hidden bg-white cursor-auto">
             <div className="p-10 my-auto text-center">
               <p className=" font-bold">ログアウトしますか？</p>
-              <p className="text-xs mt-1 text-gray-500 sm:text-sm">ログアウトしても予約がキャンセルされることはありません</p>
+              <p className="text-xs mt-1 text-stone-500 sm:text-sm">ログアウトしても予約がキャンセルされることはありません</p>
             </div>
-            <div className="flex justify-around border-t border-gray-200">
-              <button onClick={() => { setIsLogoutModalOpen(false) }} className="w-full py-4 border-r border-gray-200 transition duration-300 hover:bg-gray-200">キャンセル</button>
-              <button onClick={handleLogout} className="w-full py-4 text-red-600 transition duration-300 hover:bg-gray-200">ログアウト</button>
+            <div className="flex justify-around border-t border-stone-200">
+              <button onClick={() => { setIsLogoutModalOpen(false) }} className="w-full py-4 border-r border-gray-200 transition duration-300 hover:bg-stone-200">キャンセル</button>
+              <button onClick={handleLogout} className="w-full py-4 text-red-600 transition duration-300 hover:bg-stone-200">ログアウト</button>
             </div>
           </div>
         </div>, document.body)
       }
       {isLogoutSuccessModalOpen && pathname === '/' && createPortal(
-        <div onClick={handleBackdropClick} className="fixed z-50 inset-0 flex items-center justify-center bg-gray-950/40 cursor-pointer">
+        <div onClick={handleBackdropClick} className="fixed z-50 inset-0 flex items-center justify-center bg-stone-950/40 cursor-pointer">
           <div className="flex flex-col rounded-md mx-4 max-w-md overflow-hidden bg-white cursor-auto">
             <div className="p-10 my-auto text-center">
               <CircleCheck size={40} color="green" className="mx-auto" />
               <p className="mt-2 font-bold">ログアウトしました</p>
-              <p className="text-xs mt-1 text-gray-500 sm:text-sm">いつでも再ログインすることができます</p>
+              <p className="text-xs mt-1 text-stone-500 sm:text-sm">いつでも再ログインすることができます</p>
             </div>
-            <div className="flex justify-around border-t border-gray-200">
-              <button onClick={() => { setIsLogoutSuccessModalOpen(false) }} className="w-full py-4 border-r border-gray-200 transition duration-300 hover:bg-gray-200">閉じる</button>
+            <div className="flex justify-around border-t border-stone-200">
+              <button onClick={() => { setIsLogoutSuccessModalOpen(false) }} className="w-full py-4 border-r border-gray-200 transition duration-300 hover:bg-stone-200">閉じる</button>
             </div>
           </div>
         </div>, document.body)

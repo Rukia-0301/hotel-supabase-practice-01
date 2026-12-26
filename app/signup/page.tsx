@@ -80,33 +80,33 @@ export default function SignupPage() {
 
   return (
     <>
-      <h1 className="pl-3 mt-4 font-bold text-lg border-l-4 border-gray-700">新規会員登録</h1>
-      <p className="mt-2 text-gray-500">アカウントを作成することでホテルの予約ができるようになります</p>
+      <h1 className="pl-3 mt-4 font-bold text-lg border-l-4 border-stone-700">新規会員登録</h1>
+      <p className="mt-2 text-stone-500">アカウントを作成することでホテルの予約ができるようになります</p>
 
       <form onSubmit={handleSignUp} noValidate className="mt-8">
         <div className="flex gap-2">
           <label className="flex flex-col w-full">
             <span className="flex font-medium">姓<span className="ml-1 text-red-500 text-xs">*必須</span></span>
-            <input type="text" name="lastName" required placeholder="山田" className="w-full py-1 px-2 rounded-md border border-gray-300" />
+            <input type="text" name="lastName" required placeholder="山田" className="w-full py-1 px-2 rounded-md border border-stone-300" />
           </label>
           <label className="flex flex-col w-full">
             <span className="flex font-medium">名<span className="ml-1 text-red-500 text-xs">*必須</span></span>
-            <input type="text" name="firstName" required placeholder="太郎" className="w-full py-1 px-2 rounded-md border border-gray-300" />
+            <input type="text" name="firstName" required placeholder="太郎" className="w-full py-1 px-2 rounded-md border border-stone-300" />
           </label>
         </div>
         <div className="flex gap-2 mt-4">
           <label className="flex flex-col w-full">
             <span className="flex font-medium">セイ<span className="ml-1 text-red-500 text-xs">*必須</span></span>
-            <input type="text" name="lastNameKana" required placeholder="ヤマダ" className="w-full py-1 px-2 rounded-md border border-gray-300" />
+            <input type="text" name="lastNameKana" required placeholder="ヤマダ" className="w-full py-1 px-2 rounded-md border border-stone-300" />
           </label>
           <label className="flex flex-col w-full">
             <span className="flex font-medium">メイ<span className="ml-1 text-red-500 text-xs">*必須</span></span>
-            <input type="text" name="firstNameKana" required placeholder="タロウ" className="w-full py-1 px-2 rounded-md border border-gray-300" />
+            <input type="text" name="firstNameKana" required placeholder="タロウ" className="w-full py-1 px-2 rounded-md border border-stone-300" />
           </label>
         </div>
         <label className="mt-10 flex flex-col w-full">
           <span className="flex font-medium">メールアドレス<span className="ml-1 text-red-500 text-xs">*必須</span></span>
-          <input type="email" name="email" required placeholder="example@email.com" className="w-full py-1 px-2 rounded-md border border-gray-300" />
+          <input type="email" name="email" required placeholder="example@email.com" className="w-full py-1 px-2 rounded-md border border-stone-300" />
         </label>
         <div className="mt-4 flex flex-col w-full">
           <label htmlFor="password" className="font-medium">
@@ -125,7 +125,7 @@ export default function SignupPage() {
               placeholder="パスワードを入力"
               minLength={8}
               required
-              className="w-full py-1 pl-2 pr-10 rounded-md border border-gray-300"
+              className="w-full py-1 pl-2 pr-10 rounded-md border border-stone-300"
             />
             <button
               type="button"
@@ -134,12 +134,12 @@ export default function SignupPage() {
               className="absolute top-1/2 -translate-y-1/2 right-2"
             >
               {showPassword
-                ? <Eye className="text-gray-500" />
-                : <EyeOff className="text-gray-500" />}
+                ? <Eye className="text-stone-500" />
+                : <EyeOff className="text-stone-500" />}
             </button>
           </div>
 
-          <p className="text-gray-500">
+          <p className="text-stone-500">
             ※8文字以上の英数字で入力してください
           </p>
         </div>
@@ -157,17 +157,17 @@ export default function SignupPage() {
               required
               placeholder="パスワードを再入力"
               minLength={8}
-              className="w-full py-1 pl-2 pr-10 rounded-md border border-gray-300"
+              className="w-full py-1 pl-2 pr-10 rounded-md border border-stone-300"
             />
             <button type="button" onClick={() => { setConfirmShowPassword((prev) => !prev) }} className="absolute top-1/2 -translate-y-1/2 right-2" >
-              {showConfirmPassword ? <Eye className="text-gray-500" /> : <EyeOff className="text-gray-500" />}
+              {showConfirmPassword ? <Eye className="text-stone-500" /> : <EyeOff className="text-stone-500" />}
             </button>
           </div>
         </div>
 
         <div className="mt-12">
           {errorMessage && <p className="font-bold mb-1 text-red-600">{errorMessage}</p>}
-          <button type="submit" disabled={isLoading} className="w-full p-3 text-white border border-gray-700 bg-gray-700 transition duration-300 hover:bg-white hover:text-gray-700 disabled:bg-gray-400 disabled:border-gray-400">
+          <button type="submit" disabled={isLoading} className="w-full p-3 text-white border border-gray-700 bg-stone-700 transition duration-300 hover:bg-white hover:text-stone-700 disabled:bg-stone-400 disabled:border-gray-400">
             {isLoading ? '読み込み中...' : 'アカウントを作成'}
           </button>
         </div>

@@ -41,7 +41,7 @@ export async function SearchButton({params, searchParams}: InsertErrorPage) {
   });
 
   return (
-      <Link href={`/booking/${roomSlug}/confirm?${bookingParams}`} className="flex gap-3 items-center mt-10 py-2 pl-9 pr-10 bg-white border border-gray-700">
+      <Link href={`/booking/${roomSlug}/confirm?${bookingParams}`} className="flex gap-3 items-center mt-10 py-2 pl-9 pr-10 bg-white border border-gray-700 rounded-md">
         <RotateCw className="size-4" />
         <p>リトライ</p>
       </Link>

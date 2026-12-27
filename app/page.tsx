@@ -13,17 +13,22 @@ type HotelPageProps = {
 export default function HotelPage({ searchParams }: HotelPageProps) {
 
   return (
-    <>
-      <div className="pt-3 sm:pt-6">
-        <Suspense>
-          <SelectedDateSearch searchParams={searchParams} />
+    <main className="flex-1 flex bg-[#F6F3EF]">
+      <div className="flex flex-col max-w-xl w-11/12 mx-auto pt-14 pb-10 sm:pt-16">
+        <div className="pt-3 sm:pt-6">
+          <Suspense>
+            <SelectedDateSearch searchParams={searchParams} />
+          </Suspense>
+        </div>
+        <div className="my-4">
+          <span className="mt-4 tracking-[0.25rem] font-medium text-xs text-[#A58D72] sm:text-sm">ROOM LIST</span>
+          <h1 className="text-lg font-medium leading-tight sm:text-xl">客室一覧</h1>
+        </div>
+        <Suspense fallback={<p className="flex-1 flex justify-center items-center">客室を検索中...</p>}>
+          <FilterdRoomList searchParams={searchParams} />
         </Suspense>
       </div>
-      <h1 className="text-lg pl-3 my-4 font-bold border-l-4 border-stone-700 sm:text-xl">客室一覧</h1>
-      <Suspense fallback={<p className="mt-32 text-center">客室を検索中...</p>}>
-        <FilterdRoomList searchParams={searchParams} />
-      </Suspense>
-    </>
+    </main>
   );
 }
 

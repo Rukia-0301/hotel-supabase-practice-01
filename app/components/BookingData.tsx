@@ -22,7 +22,7 @@ export async function BookingData({params}: BookingData) {
     return (
       <>
         <p className="text-center mt-10">予約情報を表示するにはログインが必要です。</p>
-        <Link href={`/`} className="block w-full text-center mt-12 p-3 font-bold border border-gray-700 bg-stone-700 text-white">ログイン</Link>
+        <Link href={`/`} className="block w-full text-center mt-12 p-3 font-bold border border-neutral-800 bg-neutral-800 text-white">ログイン</Link>
       </>
     );
   }
@@ -40,7 +40,7 @@ export async function BookingData({params}: BookingData) {
     return (
       <>
         <p className="text-center mt-10">予約情報の取得に失敗しました。</p>
-        <Link href={`/account`} className="block w-full text-center mt-12 p-3 font-bold border border-gray-700 bg-stone-700 text-white">マイページへ</Link>
+        <Link href={`/account`} className="block w-full text-center mt-12 p-3 font-bold border border-neutral-800 bg-neutral-800 text-white">マイページへ</Link>
       </>
     );
   }
@@ -58,7 +58,7 @@ export async function BookingData({params}: BookingData) {
     return (
       <>
         <p className="text-center mt-10">予約情報の取得に失敗しました。</p>
-        <Link href={`/account`} className="block w-full text-center mt-12 p-3 font-bold border border-gray-700 bg-stone-700 text-white">マイページへ</Link>
+        <Link href={`/account`} className="block w-full text-center mt-12 p-3 font-bold border border-neutral-800 bg-neutral-800 text-white">マイページへ</Link>
       </>
     );
   }

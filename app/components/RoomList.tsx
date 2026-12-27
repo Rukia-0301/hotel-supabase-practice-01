@@ -53,8 +53,9 @@ export async function RoomList({ checkIn = '', checkOut = '', guests = '2' }: Ro
         <Link href={`/booking/${room.slug}?${bookingParams}`}>
           <div className=" w-full h-60 rounded-t-lg bg-stone-400"></div>
           <div className="p-4 sm:p-5">
+          <span className="mt-4 tracking-[0.25rem] font-medium text-[10px] text-[#A58D72] sm:text-sm">ROOM TYPE</span>
             <h2 className="text-base font-medium sm:text-xl">{room.name}</h2>
-            <p className="text-stone-500 mt-2 mb-6">定員 {room.capacity <= 1 ? room.capacity : `1～${room.capacity}`}名</p>
+            <p className="text-stone-500 mt-4 mb-4">定員 {room.capacity <= 1 ? room.capacity : `1～${room.capacity}`}名</p>
             <div className="flex items-center pt-6 border-t-2 border-stone-200">
               <div>
                 <span className="text-stone-500">1名あたり</span>
@@ -65,8 +66,8 @@ export async function RoomList({ checkIn = '', checkOut = '', guests = '2' }: Ro
               </div>
             </div>
           </div>
-          <p className={`absolute top-4 right-4 flex items-center text-[10px] font-medium py-1 px-3 rounded-full bg-white ${remainingRooms <= 0 ? ' text-red-700' :
-              remainingRooms < totalRooms / 3 || remainingRooms <= 1 ? 'text-orange-700' : 'text-green-700'} sm:text-sm sm:py-2 sm:px-4`}>
+          <p className={`absolute top-2 right-2 flex items-center text-xs font-medium py-1 px-3 rounded-full bg-white ${remainingRooms <= 0 ? ' text-red-700' :
+              remainingRooms < totalRooms / 3 || remainingRooms <= 1 ? 'text-orange-700' : 'text-green-700'} sm:text-sm sm:py-2 sm:px-4 sm:top-3 sm:right-3`}>
             <span className="inline-block mr-1 size-1.5 rounded-full bg-current sm:size-2 sm:mr-2"></span>
             {remainingRooms <= 0 ? '満室' : `残り${remainingRooms}部屋`}
           </p>

@@ -43,7 +43,7 @@ export function ActiveBookings({ bookings, roomTypes }: ActiveBookings) {
             <p className="ml-auto text-base sm:text-lg">{(room.total_price).toLocaleString()}円</p>
           </div>
         </div>
-        <Link href={`/account/bookingDetails/${room.id}`} className="block p-3 rounded-b-lg text-center bg-stone-700 text-white sm:p-4">予約詳細へ</Link>
+        <Link href={`/account/bookingDetails/${room.id}`} className="block px-3 py-[14px] rounded-b-lg text-center bg-neutral-800 text-white sm:px-4">予約詳細へ</Link>
       </li>
     );
   });

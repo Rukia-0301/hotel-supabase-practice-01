@@ -54,7 +54,7 @@ export default async function BookingAvailabilityCheck({ roomSlug, checkIn, chec
 
   return (
     <Link href={`/booking/${roomSlug}/confirm?checkIn=${checkIn}&checkOut=${checkOut}&guests=${guests}`}>
-      <div className="w-full text-center bg-stone-700 text-white py-3">予約内容の確認へ</div>
+      <div className="w-full text-center bg-neutral-800 text-white py-[14px] rounded-md">予約内容の確認へ</div>
     </Link>
   );
 }

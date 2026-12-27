@@ -12,7 +12,7 @@ export function Header() {
   const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
 
   return (
-    <header className="fixed z-10 flex items-center w-full backdrop-blur-md bg-white/50 pl-4 pr-2 shadow-sm shadow-gray-700/50">
+    <header className="fixed z-10 flex items-center w-full backdrop-blur-md bg-white/80 pl-4 pr-2 shadow-sm shadow-gray-700/50">
       <Link href='/' className="text-stone-700 font-bold text-lg/[48px] sm:text-xl/[55px]">HOTEL MagicaL</Link>
       <div className={`ml-auto relative select-none ${isAccountMenuOpen ? `${styles.accountOpen}` : ''}`}>
         <button type="button" onClick={() => setIsAccountMenuOpen((prev) => !prev)} aria-label="アカウントメニュー" className="flex items-center gap-[2px] p-1">

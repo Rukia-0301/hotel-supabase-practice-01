@@ -70,7 +70,8 @@ export default function LoginPage() {
   };
 
   return (
-    <>
+    <main className="flex-1 flex">
+      <div className="flex flex-col max-w-xl w-11/12 mx-auto pt-14 pb-10 sm:pt-16">
       <div className="flex-1 flex flex-col justify-center items-stretch">
         <h1 className="font-bold text-lg sm:text-xl">ログイン</h1>
         <p className="mt-1 text-xs text-stone-500 sm:text-base">ご登録済みのメールアドレスとパスワードが必要です</p>
@@ -107,7 +108,7 @@ export default function LoginPage() {
           </div>
         <div className="mt-8">
           {errorMessage && <p className="mb-1 text-red-600">{errorMessage}</p>}
-          <button type="submit" disabled={isLoading} className="w-full p-3 bg-stone-700 text-white sm:p-4 disabled:bg-stone-400">
+          <button type="submit" disabled={isLoading} className="w-full px-3 py-[14px] rounded-md bg-neutral-800 text-white sm:px-4 disabled:bg-neutral-400">
             {!isLoading ? 'ログイン' : '読み込み中...'}
           </button>
         </div>
@@ -116,6 +117,7 @@ export default function LoginPage() {
         <p className="mt-4 text-center text-xs sm:text-sm">アカウントをお持ちでない方はこちら</p>
         <Link href={`/signup`} className="mt-1 p-3 text-center text-[#bf4d36] border border-[#bf4d36]">新規会員登録</Link>
       </div>
-    </>
+      </div>
+    </main>
   );
 }

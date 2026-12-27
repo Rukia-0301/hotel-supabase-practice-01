@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import BookingAvailabilityCheck from "./components/BookingAvailabilityCheck";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { ChevronLeft } from "lucide-react";
 
 type BookingParams = {
   params: Promise<{ roomSlug: string }>;
@@ -17,11 +18,13 @@ type BookingParams = {
 export default async function BookingPage({ params, searchParams }: BookingParams) {
 
   return (
-    <>
-      <Suspense fallback={<p className="mt-32 text-center">読み込み中...</p>}>
-        <RoomData params={params} searchParams={searchParams} />
-      </Suspense>
-    </>
+    <main className="flex-1 flex">
+      <div className="flex flex-col max-w-xl w-11/12 mx-auto pt-14 pb-10 sm:pt-16">
+        <Suspense fallback={<p className="flex-1 flex justify-center items-center">読み込み中...</p>}>
+          <RoomData params={params} searchParams={searchParams} />
+        </Suspense>
+      </div>
+    </main>
   )
 }
 
@@ -56,8 +59,8 @@ async function RoomData({ params, searchParams }: BookingParams) {
         checkOut={checkOut}
         guests={Number(guests)}
       />
-      <Link href={`/?checkIn=${checkIn}&checkOut${checkOut}&guests=${guests}`} className="flex justify-center items-center mt-6 py-2 border border-stone-700 bg-white">
-        <span className="text-xl mr-4">&lt;</span>
+      <Link href={`/?checkIn=${checkIn}&checkOut${checkOut}&guests=${guests}`} className="flex justify-center items-center mt-6 py-3 rounded-md text-stone-600 border border-stone-400 bg-white">
+        <ChevronLeft strokeWidth={1.25} className="mr-4" />
         <p>客室一覧に戻る</p>
       </Link>
     </>

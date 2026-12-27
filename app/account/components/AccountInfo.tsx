@@ -33,7 +33,7 @@ export async function AccountInfo() {
           <p className="mt-1 overflow-auto scrollbar-hidden">{userProfileData.email}</p>
         </div>
       </div>
-      <Link href={`/`} className="mt-4 block p-3 rounded-lg text-center bg-stone-700 text-white sm:p-4">アカウント情報を変更</Link>
+      <Link href={`/`} className="mt-4 block px-3 py-[14px] rounded-lg text-center bg-neutral-800 text-white sm:px-4">アカウント情報を変更</Link>
     </>
   );
 }

@@ -79,7 +79,8 @@ export default function SignupPage() {
   };
 
   return (
-    <>
+    <main className="flex-1 flex">
+      <div className="flex flex-col max-w-xl w-11/12 mx-auto pt-14 pb-10 sm:pt-16">
       <h1 className="pl-3 mt-4 font-bold text-lg border-l-4 border-stone-700">新規会員登録</h1>
       <p className="mt-2 text-stone-500">アカウントを作成することでホテルの予約ができるようになります</p>
 
@@ -167,13 +168,14 @@ export default function SignupPage() {
 
         <div className="mt-12">
           {errorMessage && <p className="font-bold mb-1 text-red-600">{errorMessage}</p>}
-          <button type="submit" disabled={isLoading} className="w-full p-3 text-white border border-gray-700 bg-stone-700 transition duration-300 hover:bg-white hover:text-stone-700 disabled:bg-stone-400 disabled:border-gray-400">
+          <button type="submit" disabled={isLoading} className="w-full p-3 rounded-md text-white border border-neutral-800 bg-neutral-800 transition duration-300 hover:bg-white hover:text-stone-700 disabled:bg-neutral-400 disabled:border-neutral-400">
             {isLoading ? '読み込み中...' : 'アカウントを作成'}
           </button>
         </div>
       </form>
 
       <p className="mt-4 text-center">すでにアカウントをお持ちの方はログイン</p>
-    </>
+      </div>
+    </main>
   );
 }

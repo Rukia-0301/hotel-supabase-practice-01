@@ -28,7 +28,7 @@ export default async function BookingAvailabilityCheck({ roomSlug, checkIn, chec
 
   if (!roomSlug || !checkIn || !checkOut || !guests) {
     return (
-      <div className="w-full text-center bg-stone-400 text-white py-3">予約内容の確認へ</div>
+      <div className="w-full text-center bg-stone-400 text-white py-[14px]">予約内容の確認へ</div>
     );
   }
 
@@ -45,7 +45,7 @@ export default async function BookingAvailabilityCheck({ roomSlug, checkIn, chec
 
   if (remainingRoom === 0) {
     return (
-      <div className="w-full flex justify-center items-center font-bold bg-red-200 text-red-700 py-3">
+      <div className="w-full flex justify-center items-center font-medium bg-[#F3E7E4] text-[#98605B] py-[14px]">
         <CircleAlert className="mr-2 size-5" />
         <p>満室です</p>
       </div>
@@ -54,7 +54,7 @@ export default async function BookingAvailabilityCheck({ roomSlug, checkIn, chec
 
   return (
     <Link href={`/booking/${roomSlug}/confirm?checkIn=${checkIn}&checkOut=${checkOut}&guests=${guests}`}>
-      <div className="w-full text-center bg-neutral-800 text-white py-[14px] rounded-md">予約内容の確認へ</div>
+      <div className="w-full text-center bg-[#45392F] text-white py-[14px] rounded-md">予約内容の確認へ</div>
     </Link>
   );
 }

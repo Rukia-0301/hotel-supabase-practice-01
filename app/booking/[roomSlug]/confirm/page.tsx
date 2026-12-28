@@ -8,7 +8,7 @@ import { isValidDateString } from "@/app/components/isValidDateString";
 import { isNumber } from "@/app/components/isNumber";
 import { formatDate } from "@/app/components/formatDate";
 import { formatNumber } from "@/app/components/formaNumber";
-import { ChevronLeft } from "lucide-react";
+import { ArrowRight, ChevronLeft } from "lucide-react";
 
 type BookingConfirmPage = {
   params: Promise<{ roomSlug: string }>;
@@ -24,8 +24,10 @@ export default function BookingConfirmPage({ params, searchParams }: BookingConf
   return (
     <main className="flex-1 flex bg-[#F6F3EF]">
       <div className="flex flex-col max-w-xl w-11/12 mx-auto pt-14 pb-10 sm:pt-16">
-        <h1 className="pl-3 mt-4 font-bold text-lg border-l-4 border-stone-700">予約内容の確認</h1>
-        <p className="my-3 text-stone-500">以下の内容で予約を行います。内容をよくご確認の上、確定ボタンを押してください。</p>
+        <span className="mt-4 tracking-[0.25rem] font-medium text-xs text-[#A58D72] sm:text-sm">RESERVATION</span>
+        <h1 className="font-medium text-xl sm:text-2xl sm:mt-1">予約内容の確認</h1>
+        <span className="mt-2 w-8 h-[1px] bg-[#A58D72] sm:mt-4 sm:w-10"></span>
+        <p className="my-3 text-xs text-stone-500 sm:my-4 sm:text-sm">以下の内容で予約を行います。<br className="sm:hidden" />内容にお間違いがなければ、予約確定へお進みください。</p>
         <Suspense fallback={<p className="flex-1 flex justify-center items-center">予約内容を確認中...</p>}>
           <BookingDetails
             params={params}
@@ -103,21 +105,31 @@ async function BookingDetails({ params, searchParams }: BookingConfirmPage) {
       <div className="mt-4 border border-stone-300 rounded-lg bg-white">
         <div className="w-full h-64 rounded-t-lg bg-stone-400"></div>
         <div className="p-5">
-          <span className="tracking-[0.25rem] font-medium text-xs text-[#A58D72] sm:text-sm">ROOM TYPE</span>
-          <p className="font-bold">{room.name}</p>
+          <span className="tracking-[0.25rem] text-xs text-[#A58D72] sm:text-sm">ROOM TYPE</span>
+          <p className="mb-5 font-medium text-lg/tight sm:mt-1">{room.name}</p>
           {/* <p className="scrollbar-hidden h-16 text-stone-500 overflow-auto">{room.description}</p> */}
-          <div className="mt-4 pt-3 border-t border-stone-300">
-            <h2 className="text-stone-500">ご宿泊期間</h2>
-            <div className="flex flex-col gap-2 mt-4 sm:flex-row sm:gap-7">
-              <p>チェックイン</p>
-              <p className="font-bold">{formatDate(checkIn)}<span className="ml-4"></span>{formatDate(checkIn) ? '15:00 ～' : '－'}</p>
+          <div className="pt-4 border-t border-stone-300">
+            <div className="flex items-center">
+              <h2 className="text-base sm:text-lg">ご宿泊期間</h2>
+              <p className="ml-auto px-2 py-1 rounded-lg text-white bg-[#A58D72]">{formatNumber(diffDays)}泊{formatNumber(diffDays + 1)}日</p>
             </div>
-            <div className="flex flex-col gap-2 mt-4 sm:flex-row sm:gap-4">
-              <p>チェックアウト</p>
-              <p className="font-bold">{formatDate(checkOut)}<span className="ml-4"></span>{formatDate(checkOut) ? '11:00' : '－'}</p>
+            <div className="flex flex-col mt-4 min-[450px]:flex-row min-[450px]:gap-4 min-[450px]:items-center">
+              <div className="grow flex-shrink-0 pl-3">
+                <p>チェックイン</p>
+                <p className="text-lg font-medium">
+                  {formatDate(checkIn)}
+                  <span className="inline text-sm font-normal text-stone-500 min-[450px]:block min-[450px]:m-0">{formatDate(checkIn) ? '15:00 ～' : '－'}</span>
+                </p>
+              </div>
+              <ArrowRight className="hidden min-[450px]:block" />
+              <div className="grow flex-shrink-0 pl-3">
+                <p>チェックアウト</p>
+                <p className="text-lg font-medium">{formatDate(checkOut)}
+                  <span className="inline text-sm font-normal text-stone-500 min-[450px]:block min-[450px]:m-0">{formatDate(checkIn) ? '15:00 ～' : '－'}</span>
+                </p>
+              </div>
             </div>
           </div>
-          <p className="mt-2 text-right text-base text-stone-500">{formatNumber(diffDays)}泊{formatNumber(diffDays + 1)}日</p>
           <div className="mt-4 pt-3 border-t border-stone-300">
             <h2 className="font-bold mb-1">宿泊料金合計</h2>
             <p className="text-right">{formatNumber(diffDays)}泊 1室</p>

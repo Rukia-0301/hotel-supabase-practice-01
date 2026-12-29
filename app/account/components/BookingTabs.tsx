@@ -58,20 +58,29 @@ export function BookingTabs({ activeBookings, completedBookings, canceledBooking
         <button
           ref={(element) => { tabsRef.current.active = element }}
           onClick={() => { handleTabClick('active'); }}
-          className={`grow flex-shrink-0 px-3 py-4 outline-gray-700 ${activeTab === 'active' && 'font-medium'} sm:py-5`}>現在のご予約</button>
+          className={`grow flex-shrink-0 px-3 py-4 text-[#81766A] border-b-2 border-[#E6DFD5] outline-gray-700 sm:py-5
+          ${activeTab === 'active' ? 'font-medium text-stone-500 bg-[#F3EDE5]' : 'bg-white'}`}>
+          現在のご予約
+        </button>
         <button
           ref={(element) => { tabsRef.current.completed = element }}
           onClick={() => { handleTabClick('completed'); }}
-          className={`grow flex-shrink-0 px-3 py-4 outline-gray-700 ${activeTab === 'completed' && 'font-medium'} sm:py-5`}>過去のご予約</button>
+          className={`grow flex-shrink-0 px-3 py-4 text-[#81766A] border-b-2 border-[#E6DFD5] outline-gray-700 sm:py-5
+          ${activeTab === 'completed' ? 'font-medium bg-[#F3EDE5]' : 'bg-white'}`}>
+          過去のご予約
+        </button>
         <button
           ref={(element) => { tabsRef.current.canceled = element }}
           onClick={() => { handleTabClick('canceled'); }}
-          className={`grow flex-shrink-0 px-3 py-4 outline-gray-700 ${activeTab === 'canceled' && 'font-medium text-red-500'} sm:py-5`}>キャンセル済み</button>
+          className={`grow flex-shrink-0 px-3 py-4 text-[#81766A] border-b-2 border-[#E6DFD5] outline-gray-700 sm:py-5
+          ${activeTab === 'canceled' ? 'font-medium text-red-500 bg-[#F7EDE9]' : 'bg-white'}`}>
+          キャンセル済み
+        </button>
         <span
           style={indicator}
           onAnimationEnd={() => { setIsAnimate(false) }}
           className={`absolute bottom-0 border-b-2 ${isAnimate && `transition-all animate-[indicator-shrink_250ms_ease-in-out]`}
-            ${activeTab === 'canceled' ? 'border-red-500' : 'border-stone-700'}
+            ${activeTab === 'canceled' ? 'border-red-500' : 'border-[#A58D72]'}
           `}
         ></span>
       </div>

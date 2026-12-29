@@ -24,13 +24,13 @@ export async function AccountInfo() {
   return (
     <>
       <div className="p-4 rounded-lg border border-stone-300">
-        <div className="pb-4 border-b border-stone-300 sm:flex sm:items-center sm:gap-4">
+        <div className="flex flex-col pb-4 border-b border-stone-300 sm:flex-row sm:items-center sm:gap-4">
           <p className="text-xs text-stone-500 sm:text-sm">お名前</p>
-          <p className="mt-1">{userProfileData.last_name} {userProfileData.first_name}</p>
+          <p className="mt-1 sm:mt-0">{userProfileData.last_name} {userProfileData.first_name}</p>
         </div>
         <div className="pt-4 sm:flex sm:items-center sm:gap-4">
           <p className="text-xs text-stone-500 sm:text-sm">メールアドレス</p>
-          <p className="mt-1 overflow-auto scrollbar-hidden">{userProfileData.email}</p>
+          <p className="mt-1 overflow-auto scrollbar-hidden sm:mt-0">{userProfileData.email}</p>
         </div>
       </div>
       <Link href={`/`} className="mt-4 block px-3 py-[14px] rounded-lg text-center bg-neutral-800 text-white sm:px-4">アカウント情報を変更</Link>

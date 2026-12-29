@@ -4,7 +4,7 @@ import {Bookings} from "@/app/account/components/Bookings";
 
 export default async function Account() {
   return (
-    <main className="flex-1 flex">
+    <main className="flex-1 flex bg-[#F6F3EF]">
       <div className="flex flex-col max-w-xl w-11/12 mx-auto pt-14 pb-10 sm:pt-16">
       <h1 className="mt-3 font-bold text-lg sm:mt-6 sm:text-xl">マイページ</h1>
       <p className="mt-1 text-sm text-stone-500">ご予約の確認 ・ 管理</p>

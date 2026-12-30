@@ -54,37 +54,46 @@ export function BookingTabs({ activeBookings, completedBookings, canceledBooking
 
   return (
     <>
-      <div className="relative mt-2 mb-4 flex text-xs overflow-scroll scrollbar-hidden sm:text-xs">
+      <div className="relative mt-4 mb-4 flex items-center overflow-scroll scrollbar-hidden rounded-t-xl">
         <button
           ref={(element) => { tabsRef.current.active = element }}
           onClick={() => { handleTabClick('active'); }}
-          className={`grow flex-shrink-0 px-3 py-4 text-[#81766A] border-b-2 border-[#E6DFD5] outline-gray-700 sm:py-5
-          ${activeTab === 'active' ? 'font-medium text-stone-500 bg-[#F3EDE5]' : 'bg-white'}`}>
-          現在のご予約
+          className={`grow flex-shrink-0 flex flex-col gap-1 p-4 border-b-2 border-[#E6DFD5] outline-stone-700 sm:py-4
+          ${activeTab === 'active' ? 'bg-[#F3EDE5]' : 'bg-white'}`}>
+          <span className={`text-[10px] font-light tracking-[0.2rem] sm:text-xs sm:font-normal
+            ${activeTab === 'active' ? 'text-[#9B846B]' : 'text-[#A69A8C]'}`}>UPCOMING</span>
+          <span className={`text-xs sm:text-sm
+            ${activeTab === 'active' ? 'text-[#59483B]' : 'text-[#81766A]'}`}>現在のご予約</span>
         </button>
         <button
           ref={(element) => { tabsRef.current.completed = element }}
           onClick={() => { handleTabClick('completed'); }}
-          className={`grow flex-shrink-0 px-3 py-4 text-[#81766A] border-b-2 border-[#E6DFD5] outline-gray-700 sm:py-5
-          ${activeTab === 'completed' ? 'font-medium bg-[#F3EDE5]' : 'bg-white'}`}>
-          過去のご予約
+          className={`grow flex-shrink-0 flex flex-col gap-1 p-4 border-b-2 border-[#E6DFD5] outline-stone-700 sm:py-4
+          ${activeTab === 'completed' ? 'bg-[#F3EDE5]' : 'bg-white'}`}>
+          <span className={`text-[10px] font-light tracking-[0.2rem] sm:text-xs sm:font-normal
+            ${activeTab === 'completed' ? 'text-[#9B846B]' : 'text-[#A69A8C]'}`}>PAST</span>
+          <span className={`text-xs sm:text-sm
+            ${activeTab === 'completed' ? 'text-[#59483B]' : 'text-[#81766A]'}`}>過去のご予約</span>
         </button>
         <button
           ref={(element) => { tabsRef.current.canceled = element }}
           onClick={() => { handleTabClick('canceled'); }}
-          className={`grow flex-shrink-0 px-3 py-4 text-[#81766A] border-b-2 border-[#E6DFD5] outline-gray-700 sm:py-5
-          ${activeTab === 'canceled' ? 'font-medium text-red-500 bg-[#F7EDE9]' : 'bg-white'}`}>
-          キャンセル済み
+          className={`grow flex-shrink-0 flex flex-col gap-1 p-4 border-b-2 border-[#E6DFD5] outline-stone-700 sm:py-4
+          ${activeTab === 'canceled' ? 'bg-[#F7EDE9]' : 'bg-white'}`}>
+          <span className={`text-[10px] font-light tracking-[0.2rem] sm:text-xs sm:font-normal
+            ${activeTab === 'canceled' ? 'text-[#965F59]' : 'text-[#A69A8C]'}`}>CANCELED</span>
+          <span className={`text-xs sm:text-sm
+            ${activeTab === 'canceled' ? 'text-[#965F59]' : 'text-[#81766A]'}`}>キャンセル済み</span>
         </button>
         <span
           style={indicator}
           onAnimationEnd={() => { setIsAnimate(false) }}
           className={`absolute bottom-0 border-b-2 ${isAnimate && `transition-all animate-[indicator-shrink_250ms_ease-in-out]`}
-            ${activeTab === 'canceled' ? 'border-red-500' : 'border-[#A58D72]'}
+            ${activeTab === 'canceled' ? 'border-[#965F59]' : 'border-[#A58D72]'}
           `}
         ></span>
       </div>
-      <div className="px-3">
+      <div>
         { activeTab === 'active' && <ActiveBookings bookings={activeBookings} roomTypes={roomTypes} />}
         { activeTab === 'completed' && <CompletedBookings bookings={completedBookings} roomTypes={roomTypes} />}
         { activeTab === 'canceled' && <CanceledBookings bookings={canceledBookings} roomTypes={roomTypes} />}

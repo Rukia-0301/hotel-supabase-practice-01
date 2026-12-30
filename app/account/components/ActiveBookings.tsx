@@ -1,11 +1,12 @@
 'use client';
 
 import { formatDate } from "@/app/components/formatDate";
+import { formatNumber } from "@/app/components/formaNumber";
 import { type Booking } from "@/types/booking";
 import { type RoomType } from "@/types/roomType";
 import Link from "next/link";
 import { useState } from "react";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp, ArrowRight } from "lucide-react";
 
 type ActiveBookings = {
   bookings: Booking[];
@@ -24,23 +25,40 @@ export function ActiveBookings({ bookings, roomTypes }: ActiveBookings) {
     if (!roomType) return null;
 
     return (
-      <li key={room.id}>
+      <li key={room.id} className="bg-white">
         <div className="w-full h-48 rounded-t-lg bg-stone-400"></div>
         <div className="border-x border-stone-300">
-          <h3 className="p-4 font-medium">{roomType.name}</h3>
-          <div className="flex flex-col gap-4 p-4 pt-0 sm:grid sm:grid-cols-2 sm:px-6">
-            <div className="flex flex-col gap-2 sm:border-r">
-              <p className="font-medium text-xs text-stone-500 sm:text-sm">チェックイン</p>
-              <p>{formatDate(room.check_in_date)}</p>
+          <div className="p-5">
+            <span className="tracking-[0.25rem] text-xs text-[#A58D72] sm:text-sm">ROOM TYPE</span>
+            <h2 className="mt-1 mb-5 font-medium text-base/tight sm:text-lg/tight">{roomType.name}</h2>
+            <div className="py-6 flex flex-col border-t border-stone-300 sm:flex-row sm:gap-4 sm:items-center">
+              <div className="grow flex-shrink-0 flex items-center pb-6 max-[319px]:flex-col max-[319px]:items-start sm:pl-3 sm:flex-col sm:items-start sm:pb-0">
+                <div>
+                  <span className="text-xs pl-[1px] sm:font-normal text-[#9B846B]">CHECK-IN</span>
+                  <p className="text-xs/none text-stone-500 sm:text-sm">チェックイン</p>
+                </div>
+                <p className="ml-auto text-lg max-[319px]:m-[8px_0_0] sm:m-[8px_0_0] sm:text-xl">{formatDate(room.check_in_date)}</p>
+              </div>
+              <ArrowRight className="hidden sm:block" />
+              <div className="grow flex-shrink-0 flex items-center pt-6 border-t border-stone-200 max-[319px]:flex-col max-[319px]:items-start sm:pl-3 sm:flex-col sm:items-start sm:pt-0 sm:border-none">
+                <div>
+                  <span className="text-xs pl-[1px] sm:font-normal text-[#9B846B]">CHECK-OUT</span>
+                  <p className="text-xs/none text-stone-500 sm:text-sm">チェックアウト</p>
+                </div>
+                <p className="ml-auto text-lg max-[319px]:m-[8px_0_0] sm:m-[8px_0_0] sm:text-xl">{formatDate(room.check_out_date)}</p>
+              </div>
             </div>
-            <div className="flex flex-col gap-2 sm:pl-2">
-              <p className="font-medium text-xs text-stone-500 sm:text-sm">チェックアウト</p>
-              <p>{formatDate(room.check_out_date)}</p>
+            <div className="pt-4 flex flex-col border-t border-[#A58D72] sm:flex-row sm:items-end">
+              <div>
+                <span className="tracking-[0.1rem] text-xs text-[#A58D72] sm:text-sm">TOTAL AMOUNT</span>
+                <h2 className="font-medium text-base/tight sm:text-lg">合計金額</h2>
+              </div>
+              <div className="ml-auto flex items-end max-[319px]:mt-3">
+                <p className="text-xl/none sm:text-2xl/none">{formatNumber(room.total_price)}</p>
+                <span className="inline-block ml-1 mb-[2px] text-base/none">円</span>
+              </div>
             </div>
-          </div>
-          <div className="flex items-center font-medium p-4 border-t border-stone-300">
-            <p>宿泊料金合計</p>
-            <p className="ml-auto text-base sm:text-lg">{(room.total_price).toLocaleString()}円</p>
+
           </div>
         </div>
         <Link href={`/account/bookingDetails/${room.id}`} className="block px-3 py-[14px] rounded-b-lg text-center bg-neutral-800 text-white sm:px-4">予約詳細へ</Link>

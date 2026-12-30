@@ -106,9 +106,8 @@ async function BookingDetails({ params, searchParams }: BookingConfirmPage) {
       <div className="border border-stone-300 border-t-0 rounded-b-xl bg-white">
         <div className="p-5">
           <span className="tracking-[0.25rem] text-xs text-[#A58D72] sm:text-sm">ROOM TYPE</span>
-          <h2 className="mb-5 font-medium text-lg/tight sm:mt-1">{room.name}</h2>
-          {/* <p className="scrollbar-hidden h-16 text-stone-500 overflow-auto">{room.description}</p> */}
-          <div className="pt-4 pb-6 border-t border-stone-300">
+          <h2 className="mt-1 mb-5 font-medium text-base/tight sm:text-lg/tight">{room.name}</h2>
+          <div className="pt-4 pb-6 border-t border-stone-300 min-[450px]:mt-6">
             <div className="flex items-center">
               <h2 className="text-base sm:text-lg">ご宿泊期間</h2>
               <p className="ml-auto px-2 py-1 rounded-lg text-white bg-stone-500">{formatNumber(diffDays)}泊{formatNumber(diffDays + 1)}日</p>

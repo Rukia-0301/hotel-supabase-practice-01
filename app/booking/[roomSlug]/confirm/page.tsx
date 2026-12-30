@@ -110,7 +110,7 @@ async function BookingDetails({ params, searchParams }: BookingConfirmPage) {
           <div className="pt-4 pb-6 border-t border-stone-300 min-[450px]:mt-6">
             <div className="flex items-center">
               <h2 className="text-base sm:text-lg">ご宿泊期間</h2>
-              <p className="ml-auto px-2 py-1 rounded-lg text-white bg-stone-500">{formatNumber(diffDays)}泊{formatNumber(diffDays + 1)}日</p>
+              <p className="ml-auto px-2 py-1 rounded-lg text-white bg-[#A58D72]">{formatNumber(diffDays)}泊{formatNumber(diffDays + 1)}日</p>
             </div>
             <div className="flex flex-col mt-6 min-[450px]:flex-row min-[450px]:gap-4 min-[450px]:items-center">
               <div className="grow flex-shrink-0 min-[450px]:pl-3">
@@ -120,7 +120,7 @@ async function BookingDetails({ params, searchParams }: BookingConfirmPage) {
                   <span className="inline ml-6 font-normal text-stone-500 min-[450px]:m-0">{formatDate(checkIn) ? '15:00 ～' : '－'}</span>
                 </p>
               </div>
-              <ArrowRight className="hidden min-[450px]:block" />
+              <ArrowRight strokeWidth={1.25} className="hidden text-[#A58D72] min-[450px]:block" />
               <div className="mt-6 grow flex-shrink-0 min-[450px]:pl-3 min-[450px]:mt-0">
                 <p className="sm:text-sm">チェックアウト</p>
                 <p className="flex items-center min-[450px]:flex-col min-[450px]:items-start">

@@ -27,31 +27,31 @@ export function ActiveBookings({ bookings, roomTypes }: ActiveBookings) {
     return (
       <li key={room.id} className="bg-white">
         <div className="w-full h-48 rounded-t-lg bg-stone-400"></div>
-        <div className="border-x border-stone-300">
+        <div className="rounded-b-lg border border-t-0 border-stone-300">
           <div className="p-5">
             <span className="tracking-[0.25rem] text-xs text-[#A58D72] sm:text-sm">ROOM TYPE</span>
             <h2 className="mt-1 mb-5 font-medium text-base/tight sm:text-lg/tight">{roomType.name}</h2>
             <div className="py-6 flex flex-col border-t border-stone-300 sm:flex-row sm:gap-4 sm:items-center">
               <div className="grow flex-shrink-0 flex items-center pb-6 max-[319px]:flex-col max-[319px]:items-start sm:pl-3 sm:flex-col sm:items-start sm:pb-0">
                 <div>
-                  <span className="text-xs pl-[1px] sm:font-normal text-[#9B846B]">CHECK-IN</span>
+                  <span className="text-xs pl-[1px] sm:font-normal text-[#A58D72]">CHECK-IN</span>
                   <p className="text-xs/none text-stone-500 sm:text-sm">チェックイン</p>
                 </div>
                 <p className="ml-auto text-lg max-[319px]:m-[8px_0_0] sm:m-[8px_0_0] sm:text-xl">{formatDate(room.check_in_date)}</p>
               </div>
-              <ArrowRight className="hidden sm:block" />
+              <ArrowRight strokeWidth={1.25} className="hidden text-[#A58D72] sm:block" />
               <div className="grow flex-shrink-0 flex items-center pt-6 border-t border-stone-200 max-[319px]:flex-col max-[319px]:items-start sm:pl-3 sm:flex-col sm:items-start sm:pt-0 sm:border-none">
                 <div>
-                  <span className="text-xs pl-[1px] sm:font-normal text-[#9B846B]">CHECK-OUT</span>
+                  <span className="text-xs pl-[1px] sm:font-normal text-[#A58D72]">CHECK-OUT</span>
                   <p className="text-xs/none text-stone-500 sm:text-sm">チェックアウト</p>
                 </div>
                 <p className="ml-auto text-lg max-[319px]:m-[8px_0_0] sm:m-[8px_0_0] sm:text-xl">{formatDate(room.check_out_date)}</p>
               </div>
             </div>
-            <div className="pt-4 flex flex-col border-t border-[#A58D72] sm:flex-row sm:items-end">
+            <div className="py-4 flex flex-col border-t border-[#A58D72] sm:py-6 sm:flex-row sm:items-end">
               <div>
                 <span className="tracking-[0.1rem] text-xs text-[#A58D72] sm:text-sm">TOTAL AMOUNT</span>
-                <h2 className="font-medium text-base/tight sm:text-lg">合計金額</h2>
+                <h2 className="text-base/tight sm:text-lg">合計金額</h2>
               </div>
               <div className="ml-auto flex items-end max-[319px]:mt-3">
                 <p className="text-xl/none sm:text-2xl/none">{formatNumber(room.total_price)}</p>
@@ -59,9 +59,9 @@ export function ActiveBookings({ bookings, roomTypes }: ActiveBookings) {
               </div>
             </div>
 
+            <Link href={`/account/bookingDetails/${room.id}`} className="block px-3 py-[14px] rounded-lg text-center bg-[#A58D72] text-white sm:px-4">予約詳細へ</Link>
           </div>
         </div>
-        <Link href={`/account/bookingDetails/${room.id}`} className="block px-3 py-[14px] rounded-b-lg text-center bg-neutral-800 text-white sm:px-4">予約詳細へ</Link>
       </li>
     );
   });
@@ -74,10 +74,10 @@ export function ActiveBookings({ bookings, roomTypes }: ActiveBookings) {
         {roomList}
       </ul>
       {roomList.length > 1 &&
-        <button onClick={() => { setIsOpen((prev) => !prev) }} className="mt-4 w-full text-stone-500 bg-stone-100 font-medium">
+        <button onClick={() => { setIsOpen((prev) => !prev) }} className="mt-4 w-full rounded-lg text-[#59483B] bg-[#E6DFD5]">
           {isOpen ?
             <p onClick={() => { window.scrollTo({ top: 0, behavior: "smooth" }) }} className="p-3 flex justify-center">閉じる<ChevronUp /></p> :
-            <p className="p-3 flex justify-center">すべて表示<ChevronDown /></p>
+            <p className="p-3 flex justify-center gap-1">すべて表示<ChevronDown strokeWidth={1.25} /></p>
           }
         </button>
       }
